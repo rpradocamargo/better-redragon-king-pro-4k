@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: Deutsch
+
+nav.overview = Übersicht
+nav.performance = Leistung
+nav.buttons = Tasten
+nav.advanced = Erweitert
+nav.settings = Einstellungen
+nav.donate = Spenden
+nav.donate.tip = Die Entwicklung mit einer PayPal-Spende unterstützen
+
+win.minimize = Minimieren
+win.maximize = Maximieren
+win.close = In den Infobereich schließen (läuft weiter)
+win.refresh = Aktualisieren
+win.refresh.tip = Alle Werte erneut von der Maus lesen
+
+ov.specs = PAW3395 · 26.000 DPI · bis zu 4 kHz kabellos
+ov.connection = Verbindung
+ov.firmware = Firmware
+ov.receiver = Empfänger
+ov.transport = Übertragung
+ov.transport.value = Natives HID
+ov.status = Status
+ov.updated = Aktualisiert: {0}
+ov.dpi.tip = DPI-Stufen ändern
+ov.polling = Abfragerate
+ov.polling.tip = Abfragerate ändern
+ov.liftoff = Lift-off
+ov.liftoff.sub = Sensorhöhe
+ov.liftoff.tip = Lift-off-Distanz ändern
+ov.debounce = Entprellung
+ov.debounce.sub = Klickverzögerung
+ov.debounce.tip = Klick-Entprellung ändern
+ov.sleep = Ruhezustand
+ov.sleep.sub = bei Inaktivität
+ov.sleep.tip = Ruhezustand-Timer ändern
+ov.buttons = Tasten
+ov.buttons.tip = Tasten neu belegen
+ov.stage = Stufe {0} von {1}
+ov.maxpolling = max. {0} Hz
+
+perf.stages = DPI-Stufen
+perf.stages.hint = Die DPI-Taste wechselt durch die aktiven Stufen. Wähle eine Stufe zum Bearbeiten.
+perf.enabled = Aktiv
+perf.stage = Stufe {0}
+perf.active = Aktiv
+perf.makeactive = Aktivieren
+perf.activestage = Aktive Stufe
+perf.range = 50 – 26.000 in 50er-Schritten
+perf.polling = Abfragerate
+perf.polling.hint = 2K und 4K brauchen den 2,4-GHz-Empfänger und verbrauchen mehr Akku.
+perf.liftoff = Lift-off-Distanz
+perf.liftoff.hint = Wie hoch du die Maus anheben kannst, bevor sie nicht mehr erfasst.
+
+lift.Low = Niedrig
+lift.Medium = Mittel
+lift.High = Hoch
+
+btn.title = Tastenbelegung
+btn.hint = Wird in der Maus gespeichert und funktioniert an jedem PC. Eine Taste bleibt immer auf Linksklick.
+btn.name.0 = Linke Taste
+btn.name.1 = Rechte Taste
+btn.name.2 = Mausradklick
+btn.name.3 = Seite · zurück
+btn.name.4 = Seite · vor
+btn.name.5 = DPI-Taste
+
+act.Left Click = Linksklick
+act.Right Click = Rechtsklick
+act.Middle Click = Mittelklick
+act.Backward = Zurück
+act.Forward = Vor
+act.DPI Loop = DPI-Wechsel
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = Deaktiviert
+act.Custom = Benutzerdefiniert
+
+adv.debounce = Klick-Entprellung
+adv.debounce.hint = Niedriger ist schneller. Erhöhe den Wert, wenn ein Taster doppelt klickt.
+adv.sleep = Ruhezustand-Timer
+adv.sleep.hint = Leerlaufzeit, bevor die Maus schläft. Bewegen oder klicken weckt sie.
+adv.motionsync = Motion Sync
+adv.motionsync.hint = Gleicht Sensor-Frames mit den USB-Abfragen ab. Flüssigeres Tracking bei minimaler Verzögerung.
+adv.anglesnap = Winkelkorrektur
+adv.anglesnap.hint = Begradigt fast waagerechte und senkrechte Bewegungen. Zum Spielen meist aus.
+adv.ripple = Ripple Control
+adv.ripple.hint = Glättet Zittern bei sehr hoher DPI, auf Kosten der Rohpräzision.
+adv.perf = Hochleistungsmodus
+adv.perf.hint = Hält den Sensor ganz wach für die geringste Latenz. Verbraucht spürbar mehr Akku.
+
+unit.s = {0} s
+unit.min = {0} min
+unit.ms = {0} ms
+
+set.language = Sprache
+set.language.hint = „System“ nutzt die Anzeigesprache von Windows.
+set.language.system = System ({0})
+set.theme = Design
+set.theme.hint = „System“ folgt dem hellen oder dunklen Modus von Windows.
+theme.System = System
+theme.Light = Hell
+theme.Dark = Dunkel
+set.startup = Mit Windows starten
+set.startup.hint = Startet beim Anmelden still im Infobereich.
+set.traypercent = Akkuprozent im Infobereich-Symbol
+set.traypercent.hint = Die Zahl statt des Akkusymbols anzeigen.
+set.interval = Hintergrundaktualisierung
+set.interval.hint = Wie oft der Akku gelesen wird, solange nur das Symbol im Infobereich läuft.
+set.low = Warnung bei niedrigem Akku
+set.low.hint = Eine Windows-Benachrichtigung, wenn der Akku auf diesen Wert fällt.
+set.full = Meldung bei vollem Akku
+set.full.hint = Benachrichtigen, wenn die Maus am Kabel 100 % erreicht.
+set.about = Open Source. Keine Dienste, keine Telemetrie, keine Adminrechte. Nicht mit Redragon verbunden.
+set.releases = Versionen
+set.support = Entwicklung unterstützen
+set.support.hint = Kostenlos und Open Source. Wenn es dir den offiziellen Treiber erspart hat, hilft eine Spende beim Weitermachen.
+set.donate = Mit PayPal spenden
+set.donate.tip = Öffnet PayPal im Browser
+
+status.connected = Verbunden
+status.asleep = Ruhezustand
+status.disconnected = Nicht verbunden
+status.searching = Suche…
+conn.wireless = 2,4-GHz-Empfänger
+conn.wired = USB-Kabel
+battery.unknown = Unbekannt
+battery.lastknown = Letzter Wert
+battery.charging = Lädt
+battery.onbattery = Akkubetrieb
+battery.discharging = Entlädt
+time.justnow = gerade eben
+time.secondsago = vor {0} s
+time.minutesago = vor {0} min
+
+hint.saving = Wird in der Maus gespeichert…
+hint.asleep = Die Maus schläft. Bewege sie, um sie zu wecken
+hint.disconnected = Kabel oder 2,4-GHz-Empfänger anschließen
+hint.searching = Suche nach deiner Maus…
+msg.searching = Suche nach der Maus…
+msg.offline = Die Maus schläft oder ist außer Reichweite. Bewege sie oder klicke eine Taste.
+msg.notconnected = Die Maus ist nicht verbunden.
+
+toast.stages = Aktive DPI-Stufen: {0}
+toast.stagedpi = Stufe {0} auf {1} DPI gesetzt
+toast.stagedisabled = Stufe {0} ist deaktiviert. Erhöhe zuerst die Anzahl der Stufen.
+toast.stageactive = Stufe {0} ist jetzt aktiv
+toast.polling = Abfragerate auf {0} Hz gesetzt
+toast.liftoff = Lift-off-Distanz: {0}
+toast.debounce = Entprellung auf {0} ms gesetzt
+toast.on = {0}: an
+toast.off = {0}: aus
+toast.sleep = Ruhezustand nach {0} Inaktivität
+toast.button = {0} → {1}
+toast.failed = Konnte nicht gespeichert werden. {0}
+
+fly.lastseen = Zuletzt gesehen
+fly.settings = Einstellungen
+fly.close = Schließen
+fly.open = Öffnen
+fly.quit = Beenden
+
+tray.open = Better Redragon öffnen
+tray.refresh = Jetzt aktualisieren
+tray.startup = Mit Windows starten
+tray.donate = Spenden…
+tray.quit = Beenden
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = lädt
+tray.tip.asleep = M916 Pro 4K · Ruhezustand
+tray.tip.asleeplast = M916 Pro 4K · Ruhezustand · zuletzt {0} %
+tray.tip.disconnected = M916 Pro 4K · nicht verbunden
+tray.tip.searching = Better Redragon · Suche…
+
+note.ready.title = Better Redragon ist bereit
+note.ready.text = Für dein Konto installiert und startet mit Windows. Du findest es im Infobereich neben der Uhr.
+note.low.title = Mausakku schwach
+note.low.text = Deine M916 Pro 4K hat noch {0} %. Schließe das Kabel zum Laden an.
+note.full.title = Mausakku voll
+note.full.text = Deine M916 Pro 4K ist bei 100 %.
+note.tray.title = Läuft weiter im Infobereich
+note.tray.text = Better Redragon behält deinen Akku im Blick. Zum Beenden mit der rechten Maustaste auf das Symbol klicken.
+note.removed = Better Redragon King Pro 4K wurde entfernt. Deine Maus behält alle Einstellungen in ihrem eigenen Speicher.
+
+err.startupdisabled = Windows hat den Autostart für diese App deaktiviert. Aktiviere ihn unter Einstellungen > Apps > Autostart.
+err.startuppolicy = Die Richtlinie deiner Organisation blockiert Autostart-Apps.

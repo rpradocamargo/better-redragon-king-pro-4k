@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: Italiano
+
+nav.overview = Panoramica
+nav.performance = Prestazioni
+nav.buttons = Pulsanti
+nav.advanced = Avanzate
+nav.settings = Impostazioni
+nav.donate = Dona
+nav.donate.tip = Sostieni lo sviluppo con una donazione PayPal
+
+win.minimize = Riduci a icona
+win.maximize = Ingrandisci
+win.close = Chiudi nell’area di notifica (resta attivo)
+win.refresh = Aggiorna
+win.refresh.tip = Rileggi tutto dal mouse
+
+ov.specs = PAW3395 · 26.000 DPI · fino a 4 kHz wireless
+ov.connection = Connessione
+ov.firmware = Firmware
+ov.receiver = Ricevitore
+ov.transport = Trasporto
+ov.transport.value = HID nativo
+ov.status = Stato
+ov.updated = Aggiornato: {0}
+ov.dpi.tip = Modifica i livelli DPI
+ov.polling = Polling
+ov.polling.tip = Modifica il polling rate
+ov.liftoff = Lift-off
+ov.liftoff.sub = altezza del sensore
+ov.liftoff.tip = Modifica la distanza di lift-off
+ov.debounce = Debounce
+ov.debounce.sub = ritardo del clic
+ov.debounce.tip = Modifica il debounce del clic
+ov.sleep = Sospensione
+ov.sleep.sub = se inattivo
+ov.sleep.tip = Modifica il timer di sospensione
+ov.buttons = Pulsanti
+ov.buttons.tip = Riassegna i pulsanti
+ov.stage = Livello {0} di {1}
+ov.maxpolling = max {0} Hz
+
+perf.stages = Livelli DPI
+perf.stages.hint = Il pulsante DPI scorre i livelli attivi. Scegline uno per modificarlo.
+perf.enabled = Attivi
+perf.stage = Livello {0}
+perf.active = Attivo
+perf.makeactive = Attiva
+perf.activestage = Livello attivo
+perf.range = 50 – 26.000 a passi di 50
+perf.polling = Polling rate
+perf.polling.hint = 2K e 4K richiedono il ricevitore a 2,4 GHz e consumano più batteria.
+perf.liftoff = Distanza di lift-off
+perf.liftoff.hint = Quanto puoi sollevare il mouse prima che smetta di tracciare.
+
+lift.Low = Bassa
+lift.Medium = Media
+lift.High = Alta
+
+btn.title = Assegnazione dei pulsanti
+btn.hint = Salvata nel mouse, quindi funziona su qualsiasi PC. Un pulsante resta sempre su Clic sinistro.
+btn.name.0 = Pulsante sinistro
+btn.name.1 = Pulsante destro
+btn.name.2 = Clic rotella
+btn.name.3 = Laterale · indietro
+btn.name.4 = Laterale · avanti
+btn.name.5 = Pulsante DPI
+
+act.Left Click = Clic sinistro
+act.Right Click = Clic destro
+act.Middle Click = Clic centrale
+act.Backward = Indietro
+act.Forward = Avanti
+act.DPI Loop = Ciclo DPI
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = Disattivato
+act.Custom = Personalizzato
+
+adv.debounce = Debounce del clic
+adv.debounce.hint = Più basso è più veloce. Alzalo se uno switch fa doppio clic.
+adv.sleep = Timer di sospensione
+adv.sleep.hint = Tempo di inattività prima che il mouse si sospenda. Muovilo o fai clic per riattivarlo.
+adv.motionsync = Motion Sync
+adv.motionsync.hint = Allinea i frame del sensore al polling USB per un tracciamento più fluido, con un ritardo minimo.
+adv.anglesnap = Correzione angolo
+adv.anglesnap.hint = Raddrizza i movimenti quasi orizzontali e verticali. Di solito spento per giocare.
+adv.ripple = Ripple control
+adv.ripple.hint = Attenua il tremolio a DPI molto alti, a scapito della precisione pura.
+adv.perf = Modalità alte prestazioni
+adv.perf.hint = Tiene il sensore sempre attivo per la latenza minima. Consuma molta più batteria.
+
+unit.s = {0} s
+unit.min = {0} min
+unit.ms = {0} ms
+
+set.language = Lingua
+set.language.hint = Sistema usa la lingua di visualizzazione di Windows.
+set.language.system = Sistema ({0})
+set.theme = Tema dell’app
+set.theme.hint = Sistema segue la modalità chiara o scura di Windows.
+theme.System = Sistema
+theme.Light = Chiaro
+theme.Dark = Scuro
+set.startup = Avvia con Windows
+set.startup.hint = Si avvia in silenzio nell’area di notifica all’accesso.
+set.traypercent = Percentuale batteria nell’icona
+set.traypercent.hint = Mostra il numero invece del simbolo della batteria.
+set.interval = Aggiornamento in background
+set.interval.hint = Ogni quanto viene letta la batteria quando è attiva solo l’icona di notifica.
+set.low = Avviso batteria scarica
+set.low.hint = Una notifica di Windows quando la batteria scende a questo livello.
+set.full = Avviso carica completa
+set.full.hint = Avvisami quando il mouse arriva al 100% con il cavo.
+set.about = Open source. Nessun servizio, telemetria o diritto di amministratore. Non affiliato a Redragon.
+set.releases = Versioni
+set.support = Sostieni lo sviluppo
+set.support.hint = Gratuito e open source. Se ti ha evitato il driver ufficiale, una donazione aiuta a portarlo avanti.
+set.donate = Dona con PayPal
+set.donate.tip = Apre PayPal nel browser
+
+status.connected = Connesso
+status.asleep = In sospensione
+status.disconnected = Non connesso
+status.searching = Ricerca…
+conn.wireless = Ricevitore 2,4 GHz
+conn.wired = Cavo USB
+battery.unknown = Sconosciuta
+battery.lastknown = Ultima lettura
+battery.charging = In carica
+battery.onbattery = A batteria
+battery.discharging = In scarica
+time.justnow = proprio ora
+time.secondsago = {0} s fa
+time.minutesago = {0} min fa
+
+hint.saving = Salvataggio nel mouse…
+hint.asleep = Il mouse è in sospensione. Muovilo per riattivarlo
+hint.disconnected = Collega il cavo o il ricevitore a 2,4 GHz
+hint.searching = Ricerca del mouse…
+msg.searching = Ricerca del mouse…
+msg.offline = Il mouse è in sospensione o fuori portata. Muovilo o premi un pulsante.
+msg.notconnected = Il mouse non è connesso.
+
+toast.stages = Livelli DPI attivi: {0}
+toast.stagedpi = Livello {0} impostato a {1} DPI
+toast.stagedisabled = Il livello {0} è disattivato. Aumenta prima il numero di livelli.
+toast.stageactive = Il livello {0} ora è attivo
+toast.polling = Polling rate impostato a {0} Hz
+toast.liftoff = Distanza di lift-off: {0}
+toast.debounce = Debounce impostato a {0} ms
+toast.on = {0}: attivo
+toast.off = {0}: disattivo
+toast.sleep = Sospensione dopo {0} di inattività
+toast.button = {0} → {1}
+toast.failed = Impossibile salvare. {0}
+
+fly.lastseen = Ultima lettura
+fly.settings = Impostazioni
+fly.close = Chiudi
+fly.open = Apri Better Redragon
+fly.quit = Esci
+
+tray.open = Apri Better Redragon
+tray.refresh = Aggiorna ora
+tray.startup = Avvia con Windows
+tray.donate = Dona…
+tray.quit = Esci
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = in carica
+tray.tip.asleep = M916 Pro 4K · in sospensione
+tray.tip.asleeplast = M916 Pro 4K · in sospensione · ultimo {0}%
+tray.tip.disconnected = M916 Pro 4K · non connesso
+tray.tip.searching = Better Redragon · ricerca…
+
+note.ready.title = Better Redragon è pronto
+note.ready.text = Installato per il tuo account e impostato per avviarsi con Windows. Lo trovi nell’area di notifica, vicino all’orologio.
+note.low.title = Batteria del mouse scarica
+note.low.text = Il tuo M916 Pro 4K è al {0}%. Collega il cavo per caricarlo.
+note.full.title = Batteria del mouse carica
+note.full.text = Il tuo M916 Pro 4K è al 100%.
+note.tray.title = Ancora attivo nell’area di notifica
+note.tray.text = Better Redragon continua a controllare la batteria. Fai clic destro sull’icona per uscire.
+note.removed = Better Redragon King Pro 4K è stato rimosso. Il mouse conserva tutte le impostazioni nella propria memoria.
+
+err.startupdisabled = Windows ha disattivato l’avvio di questa app. Attivalo in Impostazioni > App > Avvio.
+err.startuppolicy = I criteri della tua organizzazione bloccano le app all’avvio.

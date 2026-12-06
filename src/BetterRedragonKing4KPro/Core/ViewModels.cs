@@ -35,8 +35,13 @@ namespace BetterRedragonKing4KPro.Core
     public sealed class Option : Observable
     {
         private bool _enabled = true;
+        private string _label;
         public object Value { get; set; }
-        public string Label { get; set; }
+        /// <summary>Computed label (translated text); takes precedence over a fixed label.</summary>
+        public Func<string> LabelFn { get; set; }
+        public string Label { get => LabelFn != null ? LabelFn() : _label; set => _label = value; }
+        public void Refresh() => Raise(nameof(Label));
+        public override string ToString() => Label;
         public string Hint { get; set; }
         public bool IsEnabled { get => _enabled; set => Set(ref _enabled, value); }
     }
@@ -48,6 +53,8 @@ namespace BetterRedragonKing4KPro.Core
         public string Number => (Index + 1).ToString();
         public int Dpi { get => _dpi; set { if (Set(ref _dpi, value)) Raise(nameof(DpiText)); } }
         public string DpiText => _dpi.ToString("N0");
+        public string Label => Loc.F("perf.stage", Number);
+        public void Refresh() { Raise(nameof(Label)); Raise(nameof(DpiText)); }
         public bool IsActive { get => _active; set => Set(ref _active, value); }
         public bool IsEnabled { get => _enabled; set => Set(ref _enabled, value); }
     }
@@ -59,13 +66,15 @@ namespace BetterRedragonKing4KPro.Core
         internal bool Syncing;
         public ButtonRowVm(Action<ButtonRowVm, string> changed) { _changed = changed; }
         public int Index { get; set; }
-        public string Name { get; set; }
+        public string Name => Loc.T("btn.name." + Index);
         public string Glyph { get; set; }
         public string Action
         {
             get => _action;
-            set { if (Set(ref _action, value) && !Syncing && value != null) _changed(this, value); }
+            set { if (Set(ref _action, value)) { Raise(nameof(ActionText)); if (!Syncing && value != null) _changed(this, value); } }
         }
+        public string ActionText => _action == null ? "—" : Loc.T("act." + _action);
+        public void Refresh() { Raise(nameof(Name)); Raise(nameof(ActionText)); }
     }
 
     public sealed class MainViewModel : Observable
@@ -89,28 +98,18 @@ namespace BetterRedragonKing4KPro.Core
             for (int i = 0; i < M916Device.MaxStages; i++) Stages.Add(new StageVm { Index = i, Dpi = 800 });
             StageCountOptions = Enumerable.Range(1, 8).Select(i => new Option { Value = i, Label = i.ToString() }).ToList();
             PollingOptions = M916Device.PollingRates.Select(r => new Option { Value = r, Label = r >= 1000 ? (r / 1000) + "K" : r.ToString(), Hint = r + " Hz" }).ToList();
-            LiftOffOptions = new List<Option>
-            {
-                new Option { Value = "Low", Label = "Low", Hint = "≈ 0.7 mm" },
-                new Option { Value = "Medium", Label = "Medium", Hint = "≈ 1 mm" },
-                new Option { Value = "High", Label = "High", Hint = "≈ 2 mm" },
-            };
-            SleepOptions = new List<Option>
-            {
-                new Option { Value = 1, Label = "10 s" }, new Option { Value = 3, Label = "30 s" }, new Option { Value = 6, Label = "1 min" },
-                new Option { Value = 12, Label = "2 min" }, new Option { Value = 30, Label = "5 min" }, new Option { Value = 60, Label = "10 min" },
-                new Option { Value = 180, Label = "30 min" },
-            };
+            LiftOffOptions = M916Device.LiftOffOptions.Select(v => new Option { Value = v, LabelFn = () => Loc.T("lift." + v) }).ToList();
+            SleepOptions = new[] { 1, 3, 6, 12, 30, 60, 180 }.Select(u => new Option { Value = u, LabelFn = () => Duration(u * 10) }).ToList();
             ThresholdOptions = new[] { 10, 15, 20, 30 }.Select(v => new Option { Value = v, Label = v + "%" }).ToList();
-            IntervalOptions = new List<Option>
-            {
-                new Option { Value = 30, Label = "30 s" }, new Option { Value = 60, Label = "1 min" },
-                new Option { Value = 120, Label = "2 min" }, new Option { Value = 300, Label = "5 min" },
-            };
-            ActionOptions = M916Device.ButtonActions.Select(a => a.Label).ToList();
+            IntervalOptions = new[] { 30, 60, 120, 300 }.Select(sec => new Option { Value = sec, LabelFn = () => Duration(sec) }).ToList();
+            ActionOptions = M916Device.ButtonActions.Select(a => new Option { Value = a.Label, LabelFn = () => Loc.T("act." + a.Label) }).ToList();
+            DpiPresets = new[] { 400, 800, 1600, 3200, 6400, 12800, 26000 }.Select(d => new Option { Value = d, LabelFn = () => d.ToString("N0") }).ToList();
+            ThemeOptions = new[] { "System", "Light", "Dark" }.Select(t => new Option { Value = t, LabelFn = () => Loc.T("theme." + t) }).ToList();
+            LanguageOptions = new[] { new Option { Value = "System", LabelFn = () => Loc.F("set.language.system", Loc.Languages.First(l => l.Key == Loc.SystemLanguage()).Value) } }
+                .Concat(Loc.Languages.Select(l => new Option { Value = l.Key, Label = l.Value })).ToList();
             string[] glyphs = { "L", "R", "M", "B", "F", "D" };
-            string[] names = { "Left button", "Right button", "Wheel click", "Side · back", "Side · forward", "DPI button" };
-            for (int i = 0; i < names.Length; i++) Buttons.Add(new ButtonRowVm(OnButtonChanged) { Index = i, Name = names[i], Glyph = glyphs[i] });
+            for (int i = 0; i < glyphs.Length; i++) Buttons.Add(new ButtonRowVm(OnButtonChanged) { Index = i, Glyph = glyphs[i] });
+            Loc.Changed += OnLanguageChanged;
 
             SetActiveStageCommand = new RelayCommand(p => SetActiveStage());
             PresetCommand = new RelayCommand(p => { if (int.TryParse(p?.ToString(), out var v)) EditDpi = v; });
@@ -125,20 +124,14 @@ namespace BetterRedragonKing4KPro.Core
         public string Page
         {
             get => _page;
-            set { if (Set(ref _page, value)) { Raise(nameof(IsOverview)); Raise(nameof(IsPerformance)); Raise(nameof(IsButtons)); Raise(nameof(IsAdvanced)); Raise(nameof(IsSettings)); Raise(nameof(PageTitle)); Raise(nameof(PageSubtitle)); } }
+            set { if (Set(ref _page, value)) { Raise(nameof(IsOverview)); Raise(nameof(IsPerformance)); Raise(nameof(IsButtons)); Raise(nameof(IsAdvanced)); Raise(nameof(IsSettings)); Raise(nameof(PageTitle)); } }
         }
         public bool IsOverview { get => _page == "overview"; set { if (value) Page = "overview"; } }
         public bool IsPerformance { get => _page == "performance"; set { if (value) Page = "performance"; } }
         public bool IsButtons { get => _page == "buttons"; set { if (value) Page = "buttons"; } }
         public bool IsAdvanced { get => _page == "advanced"; set { if (value) Page = "advanced"; } }
         public bool IsSettings { get => _page == "settings"; set { if (value) Page = "settings"; } }
-        public string PageTitle => _page == "performance" ? "Performance" : _page == "buttons" ? "Buttons" : _page == "advanced" ? "Advanced" : _page == "settings" ? "Settings" : "Overview";
-        public string PageSubtitle =>
-            _page == "performance" ? "DPI stages, polling rate and lift-off distance — saved straight to the mouse's onboard memory." :
-            _page == "buttons" ? "Remap the six buttons. Changes are written to the mouse and work on any PC." :
-            _page == "advanced" ? "Sensor and switch tuning. Every change is read back from the mouse to confirm it stuck." :
-            _page == "settings" ? "How Better Redragon behaves on this PC." :
-            "Live status read directly from your mouse over native HID.";
+        public string PageTitle => Loc.T("nav." + _page);
 
         public ICommand SetActiveStageCommand { get; }
         public ICommand PresetCommand { get; }
@@ -152,24 +145,16 @@ namespace BetterRedragonKing4KPro.Core
         public bool IsOnline => Status == LinkStatus.Online;
         public bool HasState => _snap?.State != null;
         public bool CanEdit => IsOnline && HasState;
-        public bool ShowNoDevice => !IsOnline;
-        public string NoDeviceTitle =>
-            Status == LinkStatus.Asleep ? "Your mouse is asleep" :
-            Status == LinkStatus.Searching ? "Looking for your mouse…" : "Connect your K1ng M916 Pro 4K";
-        public string NoDeviceHint =>
-            Status == LinkStatus.Asleep ? "The receiver is connected. Move the mouse or click a button to wake it — values below are the last ones read." :
-            "Plug in the USB-C cable or the 2.4 GHz receiver. It shows up here on its own.";
-        public string StatusText =>
-            Status == LinkStatus.Online ? "Connected" : Status == LinkStatus.Asleep ? "Asleep" : Status == LinkStatus.Disconnected ? "Not connected" : "Searching…";
+        public string StatusText => Loc.T(
+            Status == LinkStatus.Online ? "status.connected" : Status == LinkStatus.Asleep ? "status.asleep" : Status == LinkStatus.Disconnected ? "status.disconnected" : "status.searching");
         public string StatusColor => ThemeManager.IsDark
             ? (Status == LinkStatus.Online ? "#5EE38A" : Status == LinkStatus.Asleep ? "#FCE100" : "#FF99A4")
             : (Status == LinkStatus.Online ? "#0F7B3F" : Status == LinkStatus.Asleep ? "#9D5D00" : "#C42B1C");
-        public string Message => _snap?.Message;
+        public string Message => _snap?.Message == null ? null : Loc.T(_snap.Message);
         private ConnectionKind? Conn => _snap?.Connection ?? _snap?.State?.Connection;
         public bool HasConnection => Conn.HasValue;
         public bool IsWireless => Conn == ConnectionKind.Wireless;
-        public string ConnectionText => !HasConnection ? "—" : IsWireless ? "2.4 GHz receiver" : "USB cable";
-        public string ConnectionShort => !HasConnection ? "—" : IsWireless ? "2.4 GHz" : "Wired";
+        public string ConnectionText => !HasConnection ? "—" : Loc.T(IsWireless ? "conn.wireless" : "conn.wired");
         public string ConnectionGlyph => !HasConnection ? "" : IsWireless ? "" : "";
         public string VidPid => !HasConnection ? "—" : $"0x3554 / 0x{(IsWireless ? M916Device.WirelessPid : M916Device.WiredPid):X4}";
         public string LastSeenText
@@ -180,13 +165,14 @@ namespace BetterRedragonKing4KPro.Core
                     : _settings.LastBatteryTicks > 0 ? new DateTime(_settings.LastBatteryTicks) : default;
                 if (t == default) return "—";
                 var ago = DateTime.Now - t;
-                if (ago.TotalSeconds < 15) return "just now";
-                if (ago.TotalMinutes < 1) return $"{(int)ago.TotalSeconds}s ago";
-                if (ago.TotalHours < 1) return $"{(int)ago.TotalMinutes} min ago";
-                if (ago.TotalDays < 1) return t.ToString("HH:mm");
-                return t.ToString("dd MMM HH:mm");
+                if (ago.TotalSeconds < 15) return Loc.T("time.justnow");
+                if (ago.TotalMinutes < 1) return Loc.F("time.secondsago", (int)ago.TotalSeconds);
+                if (ago.TotalHours < 1) return Loc.F("time.minutesago", (int)ago.TotalMinutes);
+                if (ago.TotalDays < 1) return t.ToString("t");
+                return t.ToString("g");
             }
         }
+        public string UpdatedText => Loc.F("ov.updated", LastSeenText);
 
         /// <summary>Live value, or the last value seen (persisted) while the mouse sleeps.</summary>
         public int? BatteryPercent => _snap?.State?.BatteryPercent ?? (_settings.LastBattery >= 0 ? _settings.LastBattery : (int?)null);
@@ -194,7 +180,7 @@ namespace BetterRedragonKing4KPro.Core
         public string BatteryText => BatteryPercent.HasValue ? BatteryPercent + "%" : "—";
         public double BatteryFraction => (BatteryPercent ?? 0) / 100.0;
         public bool Charging => IsOnline && _snap?.State?.Charging == true;
-        public string BatteryStateText => !BatteryPercent.HasValue ? "Unknown" : !BatteryIsLive ? "Last known" : Charging ? "Charging" : IsWireless ? "On battery" : "Discharging";
+        public string BatteryStateText => Loc.T(!BatteryPercent.HasValue ? "battery.unknown" : !BatteryIsLive ? "battery.lastknown" : Charging ? "battery.charging" : IsWireless ? "battery.onbattery" : "battery.discharging");
         public string BatteryColor
         {
             get
@@ -208,11 +194,9 @@ namespace BetterRedragonKing4KPro.Core
         public int Dpi => _snap?.State?.Dpi ?? 0;
         public string DpiText => HasState ? Dpi.ToString("N0") : "—";
         public string PollingText => HasState ? (_snap.State.PollingHz).ToString("N0") + " Hz" : "—";
-        public string MaxPollingText => HasState ? "up to " + _snap.State.MaxPollingHz.ToString("N0") + " Hz on this link" : "";
-        public string LiftOffText => _snap?.State?.LiftOff ?? "—";
-        public string FirmwareText => !HasState ? "—" : (_snap.State.MouseFirmware ?? "unavailable") + (IsWireless && _snap.State.DongleFirmware != null ? " · receiver " + _snap.State.DongleFirmware : "");
-        public string StageSummary => HasState ? $"Stage {_snap.State.ActiveStage + 1} of {_snap.State.StageCount}" : "";
-        public string DebounceText => HasState && _snap.State.DebounceMs.HasValue ? _snap.State.DebounceMs + " ms" : "—";
+        public string LiftOffText => _snap?.State?.LiftOff is string l ? Loc.T("lift." + l) : "—";
+        public string StageSummary => HasState ? Loc.F("ov.stage", _snap.State.ActiveStage + 1, _snap.State.StageCount) : "";
+        public string DebounceText => HasState && _snap.State.DebounceMs.HasValue ? Loc.F("unit.ms", _snap.State.DebounceMs) : "—";
         public string SleepText => SleepOptions.FirstOrDefault(o => Equals(o.Value, SleepUnits))?.Label ?? "—";
 
         // ------------------------------------------------------------------ performance
@@ -223,7 +207,9 @@ namespace BetterRedragonKing4KPro.Core
         public List<Option> SleepOptions { get; }
         public List<Option> ThresholdOptions { get; }
         public List<Option> IntervalOptions { get; }
-        public List<string> ActionOptions { get; }
+        public List<Option> ActionOptions { get; }
+        public List<Option> DpiPresets { get; }
+        public List<Option> LanguageOptions { get; }
         public ObservableCollection<ButtonRowVm> Buttons { get; } = new ObservableCollection<ButtonRowVm>();
 
         private int _stageCount = 1;
@@ -236,7 +222,7 @@ namespace BetterRedragonKing4KPro.Core
                 UpdateStageFlags();
                 if (_syncing) return;
                 int v = value;
-                Write(d => d.SetStageCount(v), s => { s.StageCount = v; if (s.ActiveStage >= v) s.ActiveStage = v - 1; }, $"{v} DPI stage{(v == 1 ? "" : "s")} enabled");
+                Write(d => d.SetStageCount(v), s => { s.StageCount = v; if (s.ActiveStage >= v) s.ActiveStage = v - 1; }, Loc.F("toast.stages", v));
             }
         }
 
@@ -251,11 +237,11 @@ namespace BetterRedragonKing4KPro.Core
                 if (Set(ref _selectedStage, value))
                 {
                     _editDpi = Stages[value].Dpi;
-                    Raise(nameof(EditDpi)); Raise(nameof(EditDpiText)); Raise(nameof(SelectedIsActive)); Raise(nameof(SelectedStageLabel));
+                    Raise(nameof(EditDpi)); Raise(nameof(EditDpiText)); Raise(nameof(EditDpiDisplay)); Raise(nameof(SelectedIsActive)); Raise(nameof(SelectedStageLabel));
                 }
             }
         }
-        public string SelectedStageLabel => $"Stage {_selectedStage + 1}";
+        public string SelectedStageLabel => Loc.F("perf.stage", _selectedStage + 1);
         public bool SelectedIsActive => HasState && _snap.State.ActiveStage == _selectedStage;
 
         private double _editDpi = 800;
@@ -266,12 +252,13 @@ namespace BetterRedragonKing4KPro.Core
             {
                 double v = Math.Round(Math.Max(M916Device.MinDpi, Math.Min(M916Device.MaxDpi, value)) / 50.0) * 50;
                 if (!Set(ref _editDpi, v)) return;
-                Raise(nameof(EditDpiText));
+                Raise(nameof(EditDpiText)); Raise(nameof(EditDpiDisplay));
                 if (_syncing) return;
                 Stages[_selectedStage].Dpi = (int)v;
                 _dpiTimer.Stop(); _dpiTimer.Start();
             }
         }
+        public string EditDpiDisplay => ((int)_editDpi).ToString("N0");
         public string EditDpiText
         {
             get => ((int)_editDpi).ToString();
@@ -282,14 +269,14 @@ namespace BetterRedragonKing4KPro.Core
         {
             int stage = _selectedStage, dpi = (int)_editDpi;
             if (!HasState || _snap.State.Stages[stage] == dpi) return;
-            Write(d => d.SetStageDpi(stage, dpi), s => s.Stages[stage] = dpi, $"Stage {stage + 1} set to {dpi:N0} DPI");
+            Write(d => d.SetStageDpi(stage, dpi), s => s.Stages[stage] = dpi, Loc.F("toast.stagedpi", stage + 1, dpi.ToString("N0")));
         }
 
         private void SetActiveStage()
         {
             int stage = _selectedStage;
-            if (stage >= _stageCount) { Toast?.Invoke($"Stage {stage + 1} is disabled — raise the stage count first.", true); return; }
-            Write(d => d.SetActiveStage(stage), s => s.ActiveStage = stage, $"Stage {stage + 1} is now active");
+            if (stage >= _stageCount) { Toast?.Invoke(Loc.F("toast.stagedisabled", stage + 1), true); return; }
+            Write(d => d.SetActiveStage(stage), s => s.ActiveStage = stage, Loc.F("toast.stageactive", stage + 1));
         }
 
         private int _pollingHz;
@@ -300,7 +287,7 @@ namespace BetterRedragonKing4KPro.Core
             {
                 if (!Set(ref _pollingHz, value) || _syncing || value == 0) return;
                 int v = value;
-                Write(d => d.SetPollingRate(v), s => s.PollingHz = v, $"Polling rate set to {v:N0} Hz");
+                Write(d => d.SetPollingRate(v), s => s.PollingHz = v, Loc.F("toast.polling", v.ToString("N0")));
             }
         }
 
@@ -312,7 +299,7 @@ namespace BetterRedragonKing4KPro.Core
             {
                 if (!Set(ref _liftOff, value) || _syncing || value == null) return;
                 string v = value;
-                Write(d => d.SetLiftOff(v), s => s.LiftOff = v, $"Lift-off distance set to {v}");
+                Write(d => d.SetLiftOff(v), s => s.LiftOff = v, Loc.F("toast.liftoff", Loc.T("lift." + v)));
             }
         }
 
@@ -323,18 +310,18 @@ namespace BetterRedragonKing4KPro.Core
             get => _debounce;
             set { if (Set(ref _debounce, Math.Round(value))) { Raise(nameof(DebounceLabel)); if (!_syncing) { _debounceTimer.Stop(); _debounceTimer.Start(); } } }
         }
-        public string DebounceLabel => $"{(int)_debounce} ms";
+        public string DebounceLabel => Loc.F("unit.ms", (int)_debounce);
         private void CommitDebounce()
         {
             int v = (int)_debounce;
-            Write(d => d.SetDebounce(v), s => s.DebounceMs = v, $"Debounce set to {v} ms");
+            Write(d => d.SetDebounce(v), s => s.DebounceMs = v, Loc.F("toast.debounce", v));
         }
 
         private bool _motionSync, _angleSnap, _ripple, _perf;
-        public bool MotionSync { get => _motionSync; set { if (Set(ref _motionSync, value) && !_syncing) { var v = value; Write(d => d.SetMotionSync(v), s => s.MotionSync = v, $"Motion Sync {(v ? "on" : "off")}"); } } }
-        public bool AngleSnapping { get => _angleSnap; set { if (Set(ref _angleSnap, value) && !_syncing) { var v = value; Write(d => d.SetAngleSnapping(v), s => s.AngleSnapping = v, $"Angle snapping {(v ? "on" : "off")}"); } } }
-        public bool RippleControl { get => _ripple; set { if (Set(ref _ripple, value) && !_syncing) { var v = value; Write(d => d.SetRippleControl(v), s => s.RippleControl = v, $"Ripple control {(v ? "on" : "off")}"); } } }
-        public bool PerformanceMode { get => _perf; set { if (Set(ref _perf, value) && !_syncing) { var v = value; Write(d => d.SetPerformanceMode(v), s => s.PerformanceMode = v, $"High-performance mode {(v ? "on" : "off")}"); } } }
+        public bool MotionSync { get => _motionSync; set { if (Set(ref _motionSync, value) && !_syncing) { var v = value; Write(d => d.SetMotionSync(v), s => s.MotionSync = v, OnOff("adv.motionsync", v)); } } }
+        public bool AngleSnapping { get => _angleSnap; set { if (Set(ref _angleSnap, value) && !_syncing) { var v = value; Write(d => d.SetAngleSnapping(v), s => s.AngleSnapping = v, OnOff("adv.anglesnap", v)); } } }
+        public bool RippleControl { get => _ripple; set { if (Set(ref _ripple, value) && !_syncing) { var v = value; Write(d => d.SetRippleControl(v), s => s.RippleControl = v, OnOff("adv.ripple", v)); } } }
+        public bool PerformanceMode { get => _perf; set { if (Set(ref _perf, value) && !_syncing) { var v = value; Write(d => d.SetPerformanceMode(v), s => s.PerformanceMode = v, OnOff("adv.perf", v)); } } }
 
         private int _sleepUnits;
         public int SleepUnits
@@ -344,7 +331,7 @@ namespace BetterRedragonKing4KPro.Core
             {
                 if (!Set(ref _sleepUnits, value) || _syncing || value == 0) return;
                 int v = value; string label = SleepOptions.FirstOrDefault(o => Equals(o.Value, v))?.Label;
-                Write(d => d.SetSleepTimeout(v), s => s.SleepUnits = v, $"Sleep after {label} idle");
+                Write(d => d.SetSleepTimeout(v), s => s.SleepUnits = v, Loc.F("toast.sleep", label));
             }
         }
 
@@ -352,7 +339,7 @@ namespace BetterRedragonKing4KPro.Core
         {
             if (_syncing) return;
             int i = row.Index;
-            Write(d => d.SetButton(i, action), s => s.Buttons[i] = action, $"{row.Name} → {action}");
+            Write(d => d.SetButton(i, action), s => s.Buttons[i] = action, Loc.F("toast.button", row.Name, Loc.T("act." + action)));
         }
 
         // ------------------------------------------------------------------ app settings
@@ -372,12 +359,31 @@ namespace BetterRedragonKing4KPro.Core
         }
         public event Action TrayStyleChanged;
 
-        public List<Option> ThemeOptions { get; } = new List<Option>
+        public List<Option> ThemeOptions { get; }
+
+        public string Language
         {
-            new Option { Value = "System", Label = "System" },
-            new Option { Value = "Light", Label = "Light" },
-            new Option { Value = "Dark", Label = "Dark" },
-        };
+            get => Loc.Choice;
+            set
+            {
+                if (value == null || value == Loc.Choice) return;
+                _settings.Language = value; _settings.Save();
+                Loc.Apply(value);
+            }
+        }
+
+        private static string Duration(int seconds) => seconds < 60 ? Loc.F("unit.s", seconds) : Loc.F("unit.min", seconds / 60);
+        private static string OnOff(string key, bool on) => Loc.F(on ? "toast.on" : "toast.off", Loc.T(key));
+
+        /// <summary>Language switched: refresh every text built in code.</summary>
+        private void OnLanguageChanged()
+        {
+            foreach (var list in new[] { PollingOptions, LiftOffOptions, SleepOptions, ThresholdOptions, IntervalOptions, ActionOptions, DpiPresets, ThemeOptions, LanguageOptions })
+                foreach (var o in list) o.Refresh();
+            foreach (var st in Stages) st.Refresh();
+            foreach (var b in Buttons) b.Refresh();
+            RaiseAll();
+        }
         public string Theme
         {
             get => ThemeManager.Mode.ToString();
@@ -440,20 +446,20 @@ namespace BetterRedragonKing4KPro.Core
             string err;
             try { err = await _svc.Apply(op, apply); }
             finally { _pendingWrites--; RaiseHeader(); }
-            Toast?.Invoke(err == null ? ok : "Couldn't save that. " + err, err != null);
+            Toast?.Invoke(err == null ? ok : Loc.F("toast.failed", Loc.T(err)), err != null);
         }
 
         private void RaiseHeader() { Raise(nameof(IsSaving)); Raise(nameof(HeaderHint)); Raise(nameof(ShowHeaderHint)); }
 
         /// <summary>One calm line in the page header: what's happening right now, only when it matters.</summary>
         public string HeaderHint =>
-            IsSaving ? "Saving to the mouse…" :
-            Status == LinkStatus.Asleep ? "Mouse is asleep. Move it to wake it" :
-            Status == LinkStatus.Disconnected ? "Plug in the cable or the 2.4 GHz receiver" :
-            Status == LinkStatus.Searching ? "Looking for your mouse…" : null;
+            IsSaving ? Loc.T("hint.saving") :
+            Status == LinkStatus.Asleep ? Loc.T("hint.asleep") :
+            Status == LinkStatus.Disconnected ? Loc.T("hint.disconnected") :
+            Status == LinkStatus.Searching ? Loc.T("hint.searching") : null;
         public bool ShowHeaderHint => HeaderHint != null;
         public string HeaderHintColor => IsSaving ? (ThemeManager.IsDark ? "#9DFFFFFF" : "#8A000000") : StatusColor;
-        public string MaxPollingShort => HasState ? "max " + _snap.State.MaxPollingHz.ToString("N0") + " Hz" : "";
+        public string MaxPollingShort => HasState ? Loc.F("ov.maxpolling", _snap.State.MaxPollingHz.ToString("N0")) : "";
         public string MouseFirmwareText => HasState ? (_snap.State.MouseFirmware ?? "—") : "—";
         public string ReceiverFirmwareText => HasState && IsWireless ? (_snap.State.DongleFirmware ?? "—") : "—";
     }

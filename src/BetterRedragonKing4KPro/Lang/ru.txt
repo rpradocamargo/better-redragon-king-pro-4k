@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: Русский
+
+nav.overview = Обзор
+nav.performance = Производительность
+nav.buttons = Кнопки
+nav.advanced = Дополнительно
+nav.settings = Настройки
+nav.donate = Поддержать
+nav.donate.tip = Поддержать разработку пожертвованием через PayPal
+
+win.minimize = Свернуть
+win.maximize = Развернуть
+win.close = Свернуть в трей (продолжит работу)
+win.refresh = Обновить
+win.refresh.tip = Заново прочитать все параметры мыши
+
+ov.specs = PAW3395 · 26 000 DPI · до 4 кГц без провода
+ov.connection = Подключение
+ov.firmware = Прошивка
+ov.receiver = Приёмник
+ov.transport = Интерфейс
+ov.transport.value = Нативный HID
+ov.status = Состояние
+ov.updated = Обновлено: {0}
+ov.dpi.tip = Изменить уровни DPI
+ov.polling = Опрос
+ov.polling.tip = Изменить частоту опроса
+ov.liftoff = Отрыв
+ov.liftoff.sub = высота сенсора
+ov.liftoff.tip = Изменить дистанцию отрыва
+ov.debounce = Дребезг
+ov.debounce.sub = задержка клика
+ov.debounce.tip = Изменить подавление дребезга
+ov.sleep = Сон
+ov.sleep.sub = при простое
+ov.sleep.tip = Изменить таймер сна
+ov.buttons = Кнопки
+ov.buttons.tip = Переназначить кнопки
+ov.stage = Уровень {0} из {1}
+ov.maxpolling = макс. {0} Гц
+
+perf.stages = Уровни DPI
+perf.stages.hint = Кнопка DPI переключает включённые уровни. Выберите уровень, чтобы изменить его.
+perf.enabled = Включено
+perf.stage = Уровень {0}
+perf.active = Активен
+perf.makeactive = Сделать активным
+perf.activestage = Активный уровень
+perf.range = 50 – 26 000 с шагом 50
+perf.polling = Частота опроса
+perf.polling.hint = 2K и 4K работают только через приёмник 2,4 ГГц и расходуют больше заряда.
+perf.liftoff = Дистанция отрыва
+perf.liftoff.hint = На какую высоту можно поднять мышь, прежде чем она перестанет отслеживать.
+
+lift.Low = Низкая
+lift.Medium = Средняя
+lift.High = Высокая
+
+btn.title = Назначение кнопок
+btn.hint = Хранится в мыши, поэтому работает на любом ПК. Одна кнопка всегда остаётся левым кликом.
+btn.name.0 = Левая кнопка
+btn.name.1 = Правая кнопка
+btn.name.2 = Нажатие колеса
+btn.name.3 = Боковая · назад
+btn.name.4 = Боковая · вперёд
+btn.name.5 = Кнопка DPI
+
+act.Left Click = Левый клик
+act.Right Click = Правый клик
+act.Middle Click = Средний клик
+act.Backward = Назад
+act.Forward = Вперёд
+act.DPI Loop = Цикл DPI
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = Отключено
+act.Custom = Своё
+
+adv.debounce = Подавление дребезга
+adv.debounce.hint = Меньше значит быстрее. Увеличьте, если переключатель даёт двойной клик.
+adv.sleep = Таймер сна
+adv.sleep.hint = Время простоя до перехода мыши в сон. Сдвиньте мышь или нажмите кнопку, чтобы разбудить.
+adv.motionsync = Motion Sync
+adv.motionsync.hint = Синхронизирует кадры сенсора с опросом USB для более плавного трекинга с минимальной задержкой.
+adv.anglesnap = Выравнивание углов
+adv.anglesnap.hint = Выпрямляет почти горизонтальные и вертикальные движения. В играх обычно выключено.
+adv.ripple = Ripple control
+adv.ripple.hint = Сглаживает дрожание на очень высоком DPI ценой точности.
+adv.perf = Режим высокой производительности
+adv.perf.hint = Держит сенсор полностью активным для минимальной задержки. Заметно больше расход заряда.
+
+unit.s = {0} с
+unit.min = {0} мин
+unit.ms = {0} мс
+
+set.language = Язык
+set.language.hint = «Системный» использует язык интерфейса Windows.
+set.language.system = Системный ({0})
+set.theme = Тема
+set.theme.hint = «Системная» следует светлому или тёмному режиму Windows.
+theme.System = Системная
+theme.Light = Светлая
+theme.Dark = Тёмная
+set.startup = Запускать вместе с Windows
+set.startup.hint = Тихо запускается в трее при входе в систему.
+set.traypercent = Процент заряда на значке в трее
+set.traypercent.hint = Показывать число вместо значка батареи.
+set.interval = Фоновое обновление
+set.interval.hint = Как часто читается заряд, когда работает только значок в трее.
+set.low = Предупреждение о низком заряде
+set.low.hint = Уведомление Windows, когда заряд падает до этого уровня.
+set.full = Уведомление о полном заряде
+set.full.hint = Сообщить, когда мышь зарядится до 100% по кабелю.
+set.about = Открытый код. Без служб, телеметрии и прав администратора. Не связано с Redragon.
+set.releases = Релизы
+set.support = Поддержать разработку
+set.support.hint = Бесплатно и с открытым кодом. Если программа избавила вас от официального драйвера, пожертвование поможет её развивать.
+set.donate = Пожертвовать через PayPal
+set.donate.tip = Открывает PayPal в браузере
+
+status.connected = Подключена
+status.asleep = Спит
+status.disconnected = Не подключена
+status.searching = Поиск…
+conn.wireless = Приёмник 2,4 ГГц
+conn.wired = USB-кабель
+battery.unknown = Неизвестно
+battery.lastknown = Последнее значение
+battery.charging = Заряжается
+battery.onbattery = От батареи
+battery.discharging = Разряжается
+time.justnow = только что
+time.secondsago = {0} с назад
+time.minutesago = {0} мин назад
+
+hint.saving = Сохранение в мышь…
+hint.asleep = Мышь спит. Сдвиньте её, чтобы разбудить
+hint.disconnected = Подключите кабель или приёмник 2,4 ГГц
+hint.searching = Поиск мыши…
+msg.searching = Поиск мыши…
+msg.offline = Мышь спит или вне зоны приёма. Сдвиньте её или нажмите кнопку.
+msg.notconnected = Мышь не подключена.
+
+toast.stages = Включено уровней DPI: {0}
+toast.stagedpi = Уровень {0}: {1} DPI
+toast.stagedisabled = Уровень {0} выключен. Сначала увеличьте число уровней.
+toast.stageactive = Уровень {0} теперь активен
+toast.polling = Частота опроса: {0} Гц
+toast.liftoff = Дистанция отрыва: {0}
+toast.debounce = Подавление дребезга: {0} мс
+toast.on = {0}: вкл.
+toast.off = {0}: выкл.
+toast.sleep = Сон после {0} простоя
+toast.button = {0} → {1}
+toast.failed = Не удалось сохранить. {0}
+
+fly.lastseen = Последнее чтение
+fly.settings = Настройки
+fly.close = Закрыть
+fly.open = Открыть
+fly.quit = Выйти
+
+tray.open = Открыть Better Redragon
+tray.refresh = Обновить сейчас
+tray.startup = Запускать вместе с Windows
+tray.donate = Поддержать…
+tray.quit = Выйти
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = заряжается
+tray.tip.asleep = M916 Pro 4K · спит
+tray.tip.asleeplast = M916 Pro 4K · спит · последний {0}%
+tray.tip.disconnected = M916 Pro 4K · не подключена
+tray.tip.searching = Better Redragon · поиск…
+
+note.ready.title = Better Redragon готов
+note.ready.text = Установлен для вашей учётной записи и запускается вместе с Windows. Ищите его в трее рядом с часами.
+note.low.title = Низкий заряд мыши
+note.low.text = Заряд M916 Pro 4K: {0}%. Подключите кабель для зарядки.
+note.full.title = Мышь заряжена
+note.full.text = Заряд M916 Pro 4K: 100%.
+note.tray.title = Работает в трее
+note.tray.text = Better Redragon продолжает следить за зарядом. Чтобы выйти, щёлкните значок в трее правой кнопкой.
+note.removed = Better Redragon King Pro 4K удалён. Мышь сохраняет все настройки в собственной памяти.
+
+err.startupdisabled = Windows отключила автозапуск этого приложения. Включите его в Параметры > Приложения > Автозагрузка.
+err.startuppolicy = Политика вашей организации блокирует автозапуск приложений.

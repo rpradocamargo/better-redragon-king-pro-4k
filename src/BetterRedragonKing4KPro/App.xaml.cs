@@ -33,13 +33,12 @@ namespace BetterRedragonKing4KPro
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            // The UI is English: keep number formatting consistent with it (3,100 DPI, 1,000 Hz).
-            var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
-            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = en;
-            Thread.CurrentThread.CurrentCulture = en;
-            System.Windows.FrameworkElement.LanguageProperty.OverrideMetadata(typeof(System.Windows.FrameworkElement),
-                new System.Windows.FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(en.IetfLanguageTag)));
             bool Has(string flag) => e.Args.Any(a => a.Equals("--" + flag, StringComparison.OrdinalIgnoreCase) || a.Equals("/" + flag, StringComparison.OrdinalIgnoreCase));
+            // UI language: saved choice, else the Windows display language. --lang <code> overrides it for screenshots.
+            int li = Array.FindIndex(e.Args, a => a.Equals("--lang", StringComparison.OrdinalIgnoreCase));
+            Loc.Apply(li >= 0 && li + 1 < e.Args.Length ? e.Args[li + 1] : AppSettings.Load().Language);
+            System.Windows.FrameworkElement.LanguageProperty.OverrideMetadata(typeof(System.Windows.FrameworkElement),
+                new System.Windows.FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(Thread.CurrentThread.CurrentCulture.IetfLanguageTag)));
             // Store build: Windows installs and removes the package, and starts it at sign-in through its StartupTask.
             bool packaged = Packaging.IsPackaged;
             bool startInTray = Has("tray") || Packaging.LaunchedAtStartup();
@@ -64,7 +63,7 @@ namespace BetterRedragonKing4KPro
             if (Has("uninstall") && !packaged)
             {
                 Installer.Uninstall();
-                System.Windows.MessageBox.Show("Better Redragon King Pro 4K was removed. Your mouse keeps every setting in its own memory.", Installer.AppName,
+                System.Windows.MessageBox.Show(Loc.T("note.removed"), Installer.AppName,
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 Shutdown();
                 return;
@@ -111,6 +110,7 @@ namespace BetterRedragonKing4KPro
             _tray.RefreshRequested += () => _service.RequestPoll(full: true);
             _tray.QuitRequested += Quit;
             _tray.DevicesChanged += () => _service.OnDevicesChanged();
+            Loc.Changed += () => _tray.Update(_service.Current, _settings.TrayShowsPercent, LastKnownBattery);
 
             _service.Changed += snap => Dispatcher.BeginInvoke(new Action(() => OnSnapshot(snap)));
 
@@ -133,7 +133,7 @@ namespace BetterRedragonKing4KPro
             }) { IsBackground = true, Name = "quit-listener" }.Start();
 
             if (Has("welcome"))
-                _tray.ShowNotification("Better Redragon is ready", "Installed for your account and set to start with Windows. Find it in the tray next to the clock.");
+                _tray.ShowNotification(Loc.T("note.ready.title"), Loc.T("note.ready.text"));
 
             int sc = Array.FindIndex(e.Args, a => a.Equals("--shot-scale", StringComparison.OrdinalIgnoreCase));
             if (sc >= 0 && sc + 1 < e.Args.Length && double.TryParse(e.Args[sc + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k) && k > 0) _shotScale = k;
@@ -229,14 +229,14 @@ namespace BetterRedragonKing4KPro
             if (_settings.LowBatteryAlert && !st.Charging && pct <= _settings.LowBatteryThreshold && !_lowAlerted)
             {
                 _lowAlerted = true;
-                _tray.ShowNotification("Mouse battery low", $"Your M916 Pro 4K is at {pct}%. Plug in the cable to charge.", ToolTipIcon.Warning);
+                _tray.ShowNotification(Loc.T("note.low.title"), Loc.F("note.low.text", pct), ToolTipIcon.Warning);
             }
 
             if (!st.Charging || pct < 95) _fullAlerted = false;
             if (_settings.ChargedAlert && st.Charging && pct >= 100 && !_fullAlerted && _wasCharging == true)
             {
                 _fullAlerted = true;
-                _tray.ShowNotification("Mouse fully charged", "Your M916 Pro 4K is at 100%.", ToolTipIcon.Info);
+                _tray.ShowNotification(Loc.T("note.full.title"), Loc.T("note.full.text"), ToolTipIcon.Info);
             }
             _wasCharging = st.Charging;
         }
@@ -266,7 +266,7 @@ namespace BetterRedragonKing4KPro
                     if (!_settings.TrayHintShown && !_quitting)
                     {
                         _settings.TrayHintShown = true; _settings.Save();
-                        _tray.ShowNotification("Still running in the tray", "Better Redragon keeps watching your battery. Right-click the tray icon to quit.");
+                        _tray.ShowNotification(Loc.T("note.tray.title"), Loc.T("note.tray.text"));
                     }
                     Trim();
                 };

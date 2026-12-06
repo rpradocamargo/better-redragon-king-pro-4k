@@ -33,14 +33,14 @@ namespace BetterRedragonKing4KPro.Core
         private M916Device _device;
         private MouseState _state;
         private LinkStatus _status = LinkStatus.Searching;
-        private string _message = "Looking for the mouse…";
+        private string _message = "msg.searching";
         private DateTime _lastSeen;
         private bool _needFullRead = true;
         private volatile bool _fastPolling;
         private int _pollPending;
 
         public event Action<Snapshot> Changed;
-        public Snapshot Current { get; private set; } = new Snapshot { Status = LinkStatus.Searching, Message = "Looking for the mouse…" };
+        public Snapshot Current { get; private set; } = new Snapshot { Status = LinkStatus.Searching, Message = "msg.searching" };
         public int BackgroundIntervalSeconds { get; set; } = 60;
 
         public DeviceService()
@@ -89,7 +89,7 @@ namespace BetterRedragonKing4KPro.Core
                 try
                 {
                     if (_device == null) Connect();
-                    if (_device == null) { tcs.SetResult("The mouse is not connected."); return; }
+                    if (_device == null) { tcs.SetResult("msg.notconnected"); return; }
                     op(_device);
                     if (_state != null) { _state = Clone(_state); onSuccess?.Invoke(_state); }
                     _status = LinkStatus.Online; _lastSeen = DateTime.Now; _message = null;

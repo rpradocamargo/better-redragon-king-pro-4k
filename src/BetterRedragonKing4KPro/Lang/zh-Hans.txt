@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: 简体中文
+
+nav.overview = 概览
+nav.performance = 性能
+nav.buttons = 按键
+nav.advanced = 高级
+nav.settings = 设置
+nav.donate = 捐赠
+nav.donate.tip = 通过 PayPal 捐赠支持开发
+
+win.minimize = 最小化
+win.maximize = 最大化
+win.close = 关闭到托盘（继续运行）
+win.refresh = 刷新
+win.refresh.tip = 重新从鼠标读取所有数据
+
+ov.specs = PAW3395 · 26,000 DPI · 无线最高 4 kHz
+ov.connection = 连接
+ov.firmware = 固件
+ov.receiver = 接收器
+ov.transport = 通信方式
+ov.transport.value = 原生 HID
+ov.status = 状态
+ov.updated = 更新于 {0}
+ov.dpi.tip = 修改 DPI 档位
+ov.polling = 回报率
+ov.polling.tip = 修改回报率
+ov.liftoff = 静默高度
+ov.liftoff.sub = 传感器高度
+ov.liftoff.tip = 修改静默高度
+ov.debounce = 防抖
+ov.debounce.sub = 点击延迟
+ov.debounce.tip = 修改按键防抖
+ov.sleep = 休眠
+ov.sleep.sub = 闲置时
+ov.sleep.tip = 修改休眠时间
+ov.buttons = 按键
+ov.buttons.tip = 重新分配按键
+ov.stage = 第 {0} 档，共 {1} 档
+ov.maxpolling = 最高 {0} Hz
+
+perf.stages = DPI 档位
+perf.stages.hint = DPI 键会在已启用的档位间循环切换。选择一个档位进行编辑。
+perf.enabled = 启用数
+perf.stage = 第 {0} 档
+perf.active = 当前
+perf.makeactive = 设为当前
+perf.activestage = 当前档位
+perf.range = 50 – 26,000，步进 50
+perf.polling = 回报率
+perf.polling.hint = 2K 和 4K 需要 2.4 GHz 接收器，耗电更多。
+perf.liftoff = 静默高度
+perf.liftoff.hint = 抬起鼠标多高时停止追踪。
+
+lift.Low = 低
+lift.Medium = 中
+lift.High = 高
+
+btn.title = 按键分配
+btn.hint = 保存在鼠标中，在任何电脑上都有效。始终会保留一个左键单击。
+btn.name.0 = 左键
+btn.name.1 = 右键
+btn.name.2 = 滚轮按下
+btn.name.3 = 侧键 · 后退
+btn.name.4 = 侧键 · 前进
+btn.name.5 = DPI 键
+
+act.Left Click = 左键单击
+act.Right Click = 右键单击
+act.Middle Click = 中键单击
+act.Backward = 后退
+act.Forward = 前进
+act.DPI Loop = DPI 循环
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = 禁用
+act.Custom = 自定义
+
+adv.debounce = 按键防抖
+adv.debounce.hint = 数值越低响应越快。如果微动出现双击，请调高。
+adv.sleep = 休眠时间
+adv.sleep.hint = 鼠标进入休眠前的闲置时间。移动或点击即可唤醒。
+adv.motionsync = Motion Sync
+adv.motionsync.hint = 让传感器帧与 USB 回报同步，追踪更平滑，只增加极小延迟。
+adv.anglesnap = 直线修正
+adv.anglesnap.hint = 将接近水平或垂直的移动拉直。玩游戏时通常关闭。
+adv.ripple = 波纹控制
+adv.ripple.hint = 在极高 DPI 下抑制抖动，但会牺牲原始精度。
+adv.perf = 高性能模式
+adv.perf.hint = 让传感器始终保持唤醒，延迟最低。耗电明显增加。
+
+unit.s = {0} 秒
+unit.min = {0} 分钟
+unit.ms = {0} 毫秒
+
+set.language = 语言
+set.language.hint = “系统”使用 Windows 的显示语言。
+set.language.system = 系统（{0}）
+set.theme = 应用主题
+set.theme.hint = “系统”跟随 Windows 的浅色或深色模式。
+theme.System = 系统
+theme.Light = 浅色
+theme.Dark = 深色
+set.startup = 随 Windows 启动
+set.startup.hint = 登录时在托盘中安静启动。
+set.traypercent = 托盘图标显示电量百分比
+set.traypercent.hint = 显示数字而不是电池图标。
+set.interval = 后台刷新
+set.interval.hint = 只有托盘图标运行时读取电量的频率。
+set.low = 低电量提醒
+set.low.hint = 电量降到此值时显示 Windows 通知。
+set.full = 充满提醒
+set.full.hint = 用数据线充到 100% 时通知我。
+set.about = 开源。无后台服务、无遥测、无需管理员权限。与 Redragon 无关。
+set.releases = 版本发布
+set.support = 支持开发
+set.support.hint = 免费开源。如果它让你不再需要官方驱动，捐赠可以让项目继续下去。
+set.donate = 通过 PayPal 捐赠
+set.donate.tip = 在浏览器中打开 PayPal
+
+status.connected = 已连接
+status.asleep = 休眠中
+status.disconnected = 未连接
+status.searching = 正在搜索…
+conn.wireless = 2.4 GHz 接收器
+conn.wired = USB 数据线
+battery.unknown = 未知
+battery.lastknown = 上次读数
+battery.charging = 充电中
+battery.onbattery = 电池供电
+battery.discharging = 放电中
+time.justnow = 刚刚
+time.secondsago = {0} 秒前
+time.minutesago = {0} 分钟前
+
+hint.saving = 正在保存到鼠标…
+hint.asleep = 鼠标正在休眠。移动鼠标即可唤醒
+hint.disconnected = 请连接数据线或 2.4 GHz 接收器
+hint.searching = 正在查找鼠标…
+msg.searching = 正在查找鼠标…
+msg.offline = 鼠标正在休眠或超出范围。请移动鼠标或按一下按键。
+msg.notconnected = 鼠标未连接。
+
+toast.stages = 已启用 DPI 档位：{0}
+toast.stagedpi = 第 {0} 档已设为 {1} DPI
+toast.stagedisabled = 第 {0} 档未启用。请先增加档位数量。
+toast.stageactive = 第 {0} 档已设为当前档位
+toast.polling = 回报率已设为 {0} Hz
+toast.liftoff = 静默高度：{0}
+toast.debounce = 防抖已设为 {0} 毫秒
+toast.on = {0}：开
+toast.off = {0}：关
+toast.sleep = 闲置 {0} 后休眠
+toast.button = {0} → {1}
+toast.failed = 保存失败。{0}
+
+fly.lastseen = 上次读取
+fly.settings = 设置
+fly.close = 关闭
+fly.open = 打开 Better Redragon
+fly.quit = 退出
+
+tray.open = 打开 Better Redragon
+tray.refresh = 立即刷新
+tray.startup = 随 Windows 启动
+tray.donate = 捐赠…
+tray.quit = 退出
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = 充电中
+tray.tip.asleep = M916 Pro 4K · 休眠中
+tray.tip.asleeplast = M916 Pro 4K · 休眠中 · 上次 {0}%
+tray.tip.disconnected = M916 Pro 4K · 未连接
+tray.tip.searching = Better Redragon · 正在搜索…
+
+note.ready.title = Better Redragon 已就绪
+note.ready.text = 已为你的账户安装，并设为随 Windows 启动。它在时钟旁边的托盘中。
+note.low.title = 鼠标电量低
+note.low.text = 你的 M916 Pro 4K 电量为 {0}%。请连接数据线充电。
+note.full.title = 鼠标已充满
+note.full.text = 你的 M916 Pro 4K 电量为 100%。
+note.tray.title = 仍在托盘中运行
+note.tray.text = Better Redragon 会继续监测电量。右键单击托盘图标即可退出。
+note.removed = Better Redragon King Pro 4K 已卸载。鼠标的所有设置都保存在它自己的存储中。
+
+err.startupdisabled = Windows 已关闭此应用的开机启动。请在 设置 > 应用 > 启动 中开启。
+err.startuppolicy = 你的组织策略禁止启动应用。

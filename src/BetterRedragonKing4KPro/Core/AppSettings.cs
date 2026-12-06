@@ -23,6 +23,7 @@ namespace BetterRedragonKing4KPro.Core
         public int LastBattery { get; set; } = -1;
         public long LastBatteryTicks { get; set; }
         public string Theme { get; set; } = "System";
+        public string Language { get; set; } = "System";
 
         public static AppSettings Load()
         {
@@ -46,6 +47,7 @@ namespace BetterRedragonKing4KPro.Core
                 s.LastBattery = Int(d, nameof(LastBattery), s.LastBattery);
                 s.LastBatteryTicks = d.TryGetValue(nameof(LastBatteryTicks), out var t) && long.TryParse(t, out var tl) ? tl : 0;
                 if (d.TryGetValue(nameof(Theme), out var th)) s.Theme = th;
+                if (d.TryGetValue(nameof(Language), out var lang)) s.Language = lang;
             }
             catch { }
             return s;
@@ -68,6 +70,7 @@ namespace BetterRedragonKing4KPro.Core
                     $"{nameof(LastBattery)}={LastBattery}",
                     $"{nameof(LastBatteryTicks)}={LastBatteryTicks}",
                     $"{nameof(Theme)}={Theme}",
+                    $"{nameof(Language)}={Language}",
                 });
             }
             catch { }

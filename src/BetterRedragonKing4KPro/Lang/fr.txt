@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: Français
+
+nav.overview = Vue d’ensemble
+nav.performance = Performances
+nav.buttons = Boutons
+nav.advanced = Avancé
+nav.settings = Paramètres
+nav.donate = Faire un don
+nav.donate.tip = Soutenir le développement par un don PayPal
+
+win.minimize = Réduire
+win.maximize = Agrandir
+win.close = Fermer dans la zone de notification (reste actif)
+win.refresh = Actualiser
+win.refresh.tip = Relire toutes les valeurs depuis la souris
+
+ov.specs = PAW3395 · 26 000 DPI · jusqu’à 4 kHz sans fil
+ov.connection = Connexion
+ov.firmware = Firmware
+ov.receiver = Récepteur
+ov.transport = Transport
+ov.transport.value = HID natif
+ov.status = État
+ov.updated = Mis à jour : {0}
+ov.dpi.tip = Modifier les paliers DPI
+ov.polling = Polling
+ov.polling.tip = Modifier le taux de polling
+ov.liftoff = Lift-off
+ov.liftoff.sub = hauteur du capteur
+ov.liftoff.tip = Modifier la distance de lift-off
+ov.debounce = Anti-rebond
+ov.debounce.sub = délai de clic
+ov.debounce.tip = Modifier l’anti-rebond des clics
+ov.sleep = Veille
+ov.sleep.sub = en cas d’inactivité
+ov.sleep.tip = Modifier le délai de mise en veille
+ov.buttons = Boutons
+ov.buttons.tip = Réassigner les boutons
+ov.stage = Palier {0} sur {1}
+ov.maxpolling = max. {0} Hz
+
+perf.stages = Paliers DPI
+perf.stages.hint = Le bouton DPI fait défiler les paliers actifs. Choisissez-en un pour le modifier.
+perf.enabled = Actifs
+perf.stage = Palier {0}
+perf.active = Actif
+perf.makeactive = Activer
+perf.activestage = Palier actif
+perf.range = 50 – 26 000 par pas de 50
+perf.polling = Taux de polling
+perf.polling.hint = 2K et 4K exigent le récepteur 2,4 GHz et consomment plus de batterie.
+perf.liftoff = Distance de lift-off
+perf.liftoff.hint = Hauteur à laquelle vous pouvez soulever la souris avant qu’elle ne suive plus.
+
+lift.Low = Basse
+lift.Medium = Moyenne
+lift.High = Haute
+
+btn.title = Attribution des boutons
+btn.hint = Enregistré dans la souris, donc valable sur n’importe quel PC. Un bouton reste toujours sur Clic gauche.
+btn.name.0 = Bouton gauche
+btn.name.1 = Bouton droit
+btn.name.2 = Clic molette
+btn.name.3 = Latéral · précédent
+btn.name.4 = Latéral · suivant
+btn.name.5 = Bouton DPI
+
+act.Left Click = Clic gauche
+act.Right Click = Clic droit
+act.Middle Click = Clic central
+act.Backward = Précédent
+act.Forward = Suivant
+act.DPI Loop = Cycle DPI
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = Désactivé
+act.Custom = Personnalisé
+
+adv.debounce = Anti-rebond des clics
+adv.debounce.hint = Plus bas, c’est plus rapide. Augmentez-le si un switch double-clique.
+adv.sleep = Délai de mise en veille
+adv.sleep.hint = Temps d’inactivité avant la mise en veille. Bougez ou cliquez pour la réveiller.
+adv.motionsync = Motion Sync
+adv.motionsync.hint = Aligne les images du capteur sur le polling USB pour un suivi plus fluide, avec un délai minime.
+adv.anglesnap = Correction d’angle
+adv.anglesnap.hint = Redresse les mouvements presque horizontaux et verticaux. Souvent désactivé pour jouer.
+adv.ripple = Ripple control
+adv.ripple.hint = Lisse le tremblement à très haut DPI, au détriment de la précision brute.
+adv.perf = Mode haute performance
+adv.perf.hint = Garde le capteur pleinement actif pour la latence la plus faible. Consomme nettement plus de batterie.
+
+unit.s = {0} s
+unit.min = {0} min
+unit.ms = {0} ms
+
+set.language = Langue
+set.language.hint = Système utilise la langue d’affichage de Windows.
+set.language.system = Système ({0})
+set.theme = Thème de l’app
+set.theme.hint = Système suit le mode clair ou sombre de Windows.
+theme.System = Système
+theme.Light = Clair
+theme.Dark = Sombre
+set.startup = Lancer avec Windows
+set.startup.hint = Démarre discrètement dans la zone de notification à l’ouverture de session.
+set.traypercent = Pourcentage de batterie dans l’icône
+set.traypercent.hint = Afficher le nombre au lieu du symbole de batterie.
+set.interval = Actualisation en arrière-plan
+set.interval.hint = Fréquence de lecture de la batterie quand seule l’icône de notification tourne.
+set.low = Alerte de batterie faible
+set.low.hint = Une notification Windows quand la batterie descend à ce niveau.
+set.full = Alerte de charge complète
+set.full.hint = Me prévenir quand la souris atteint 100 % sur le câble.
+set.about = Open source. Aucun service, aucune télémétrie, aucun droit admin. Non affilié à Redragon.
+set.releases = Versions
+set.support = Soutenir le développement
+set.support.hint = Gratuit et open source. S’il vous a évité le pilote officiel, un don aide à le faire vivre.
+set.donate = Faire un don via PayPal
+set.donate.tip = Ouvre PayPal dans votre navigateur
+
+status.connected = Connectée
+status.asleep = En veille
+status.disconnected = Non connectée
+status.searching = Recherche…
+conn.wireless = Récepteur 2,4 GHz
+conn.wired = Câble USB
+battery.unknown = Inconnue
+battery.lastknown = Dernière valeur
+battery.charging = En charge
+battery.onbattery = Sur batterie
+battery.discharging = En décharge
+time.justnow = à l’instant
+time.secondsago = il y a {0} s
+time.minutesago = il y a {0} min
+
+hint.saving = Enregistrement dans la souris…
+hint.asleep = La souris est en veille. Bougez-la pour la réveiller
+hint.disconnected = Branchez le câble ou le récepteur 2,4 GHz
+hint.searching = Recherche de votre souris…
+msg.searching = Recherche de la souris…
+msg.offline = La souris est en veille ou hors de portée. Bougez-la ou cliquez sur un bouton.
+msg.notconnected = La souris n’est pas connectée.
+
+toast.stages = Paliers DPI actifs : {0}
+toast.stagedpi = Palier {0} réglé sur {1} DPI
+toast.stagedisabled = Le palier {0} est désactivé. Augmentez d’abord le nombre de paliers.
+toast.stageactive = Le palier {0} est maintenant actif
+toast.polling = Taux de polling réglé sur {0} Hz
+toast.liftoff = Distance de lift-off : {0}
+toast.debounce = Anti-rebond réglé sur {0} ms
+toast.on = {0} : activé
+toast.off = {0} : désactivé
+toast.sleep = Veille après {0} d’inactivité
+toast.button = {0} → {1}
+toast.failed = Impossible d’enregistrer. {0}
+
+fly.lastseen = Dernière lecture
+fly.settings = Paramètres
+fly.close = Fermer
+fly.open = Ouvrir
+fly.quit = Quitter
+
+tray.open = Ouvrir Better Redragon
+tray.refresh = Actualiser maintenant
+tray.startup = Lancer avec Windows
+tray.donate = Faire un don…
+tray.quit = Quitter
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = en charge
+tray.tip.asleep = M916 Pro 4K · en veille
+tray.tip.asleeplast = M916 Pro 4K · en veille · dernier {0} %
+tray.tip.disconnected = M916 Pro 4K · non connectée
+tray.tip.searching = Better Redragon · recherche…
+
+note.ready.title = Better Redragon est prêt
+note.ready.text = Installé pour votre compte et lancé avec Windows. Il se trouve dans la zone de notification, près de l’horloge.
+note.low.title = Batterie de la souris faible
+note.low.text = Votre M916 Pro 4K est à {0} %. Branchez le câble pour la recharger.
+note.full.title = Batterie de la souris pleine
+note.full.text = Votre M916 Pro 4K est à 100 %.
+note.tray.title = Toujours actif en arrière-plan
+note.tray.text = Better Redragon continue de surveiller la batterie. Clic droit sur l’icône de notification pour quitter.
+note.removed = Better Redragon King Pro 4K a été supprimé. Votre souris garde tous ses réglages dans sa propre mémoire.
+
+err.startupdisabled = Windows a désactivé le démarrage de cette app. Activez-le dans Paramètres > Applications > Démarrage.
+err.startuppolicy = La stratégie de votre organisation bloque les apps au démarrage.

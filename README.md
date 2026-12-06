@@ -5,12 +5,29 @@
 <h1 align="center">Better Redragon King Pro 4K</h1>
 
 <p align="center">
+  <b>English</b> ·
+  <a href="docs/README.de.md">Deutsch</a> ·
+  <a href="docs/README.es.md">Español</a> ·
+  <a href="docs/README.fr.md">Français</a> ·
+  <a href="docs/README.it.md">Italiano</a> ·
+  <a href="docs/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/README.ru.md">Русский</a> ·
+  <a href="docs/README.ja.md">日本語</a> ·
+  <a href="docs/README.ko.md">한국어</a> ·
+  <a href="docs/README.zh-Hans.md">简体中文</a>
+</p>
+
+<p align="center">
   A tiny, open-source Windows app that replaces the official Redragon software for the <b>Redragon K1ng M916 Pro 4K</b>.<br>
   It sits in the tray, shows your battery at a glance, and opens a fast native control panel. No bloat, telemetry, services or admin rights.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇ Download the latest release</b></a>
+  <a href="https://apps.microsoft.com/detail/9PJXPV4TKCRQ?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a>
+</p>
+
+<p align="center">
+  <a href="../../releases/latest">or download the exe from the latest release</a>
 </p>
 
 <p align="center">
@@ -24,7 +41,7 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 
 | | Redragon software | Better Redragon |
 |---|---|---|
-| Download | ~100 MB+ installer | **one ~350 KB exe** |
+| Download | ~100 MB+ installer | **one ~450 KB exe** |
 | Runtime needed | bundled | none (.NET Framework 4.8 ships with Windows 10/11) |
 | Background services | yes | **none**, one tray process |
 | Admin rights | yes | **no** |
@@ -46,7 +63,9 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 - **Advanced:** click debounce (0–15 ms), Motion Sync, angle snapping, ripple control, high-performance mode and the sleep timer.
 - **Verified writes.** Every change is read back from the mouse's flash and reported if it didn't stick.
 - **Remembers the last battery reading**, so the tray stays useful while the mouse sleeps.
-- **Windows 11 Fluent look, light and dark.** Follows the Windows app mode by default; pick Light or Dark in *Settings → Appearance*.
+- **10 languages:** English, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어 and 简体中文.
+  It follows your Windows display language; pick another one in *Settings → Language*.
+- **Windows 11 Fluent look, light and dark.** Follows the Windows app mode by default; pick Light or Dark in *Settings → App theme*.
 
 | Performance | Buttons |
 |---|---|
@@ -63,6 +82,11 @@ Better Redragon is free and open source. If it helped you, you can
 
 ## Install
 
+**From the Microsoft Store (recommended).** [Get it from Microsoft](https://apps.microsoft.com/detail/9PJXPV4TKCRQ?mode=direct).
+The Store version is signed by Microsoft, so Smart App Control and SmartScreen don't block it, and it updates on its own.
+
+**Or from GitHub:**
+
 1. Download **`BetterRedragonKing4KPro.exe`** from the [latest release](../../releases/latest).
 2. Run it. On first launch it installs itself **for your user only** into `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`,
    adds a Start-menu shortcut and an *Apps & features* entry, and turns on *Start with Windows*.
@@ -71,13 +95,19 @@ Better Redragon is free and open source. If it helped you, you can
 **Updating:** download the new exe and run it. It replaces the installed copy and restarts.
 **Uninstalling:** *Settings → Apps → Installed apps → Better Redragon King Pro 4K → Uninstall*. The mouse keeps all its settings.
 
-> Windows SmartScreen may warn about an unsigned app the first time ("More info → Run anyway").
+> Windows SmartScreen may warn about the unsigned exe the first time ("More info → Run anyway").
 > The exe is built by GitHub Actions from this repository, and each release ships a SHA-256 checksum.
 > Release builds are moving to free code signing: see the [code signing policy](CODE_SIGNING.md).
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
-Command-line switches: `--tray` (start hidden), `--portable` (run without installing), `--uninstall`.
+Command-line switches: `--tray` (start hidden), `--portable` (run without installing), `--uninstall`, `--lang <code>` (one-off language, for example `--lang de`).
+
+## Translations
+
+Each language is a plain text file in [`src/BetterRedragonKing4KPro/Lang`](src/BetterRedragonKing4KPro/Lang), one `key = text` per line,
+built into the exe. To fix a translation, edit that file. To add a language, copy `en.txt` to `<code>.txt`, translate the text after ` = `,
+add the language to `Loc.Languages` in [`Core/Loc.cs`](src/BetterRedragonKing4KPro/Core/Loc.cs), and open a pull request.
 
 ## How it works
 
@@ -112,6 +142,7 @@ src/BetterRedragonKing4KPro/
   Core/DeviceService.cs  single worker thread, hot-plug, sleep detection, background polling
   Core/TrayIcon.cs       live battery icon, tray menu, WM_DEVICECHANGE watcher
   Core/Installer.cs      per-user install / update / uninstall
+  Core/Loc.cs            UI languages (Lang/*.txt, embedded in the exe)
   Views/                 WPF main window + tray flyout
 ```
 

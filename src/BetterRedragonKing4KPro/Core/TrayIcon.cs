@@ -38,14 +38,21 @@ namespace BetterRedragonKing4KPro.Core
         {
             _icon = new NotifyIcon { Text = "Better Redragon King Pro 4K", Visible = false };
             var menu = new ContextMenuStrip { Renderer = new MenuRenderer(true), ShowImageMargin = false, ShowCheckMargin = true, Font = new Font("Segoe UI", 9.5f) };
-            menu.Items.Add("Open Better Redragon", null, (s, e) => OpenRequested?.Invoke());
-            menu.Items.Add("Refresh now", null, (s, e) => RefreshRequested?.Invoke());
-            var autostart = new ToolStripMenuItem("Start with Windows") { CheckOnClick = true };
+            var open = menu.Items.Add("", null, (s, e) => OpenRequested?.Invoke());
+            var refresh = menu.Items.Add("", null, (s, e) => RefreshRequested?.Invoke());
+            var autostart = new ToolStripMenuItem("") { CheckOnClick = true };
             autostart.Click += (s, e) => { try { AppSettings.StartWithWindows = autostart.Checked; } catch { } };
             menu.Items.Add(autostart);
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add("Donate…", null, (s, e) => DonateRequested?.Invoke());
-            menu.Items.Add("Quit", null, (s, e) => QuitRequested?.Invoke());
+            var donate = menu.Items.Add("", null, (s, e) => DonateRequested?.Invoke());
+            var quit = menu.Items.Add("", null, (s, e) => QuitRequested?.Invoke());
+            void Texts()
+            {
+                open.Text = Loc.T("tray.open"); refresh.Text = Loc.T("tray.refresh"); autostart.Text = Loc.T("tray.startup");
+                donate.Text = Loc.T("tray.donate"); quit.Text = Loc.T("tray.quit");
+            }
+            Texts();
+            Loc.Changed += Texts;
             menu.Opening += (s, e) => autostart.Checked = AppSettings.StartWithWindows;
             foreach (ToolStripItem i in menu.Items) i.Padding = new Padding(6, 5, 6, 5);
             _menu = menu;
@@ -76,12 +83,12 @@ namespace BetterRedragonKing4KPro.Core
             switch (status)
             {
                 case LinkStatus.Online:
-                    var conn = (snap.Connection ?? snap.State?.Connection) == Hid.ConnectionKind.Wireless ? "2.4 GHz" : "USB cable";
-                    tip = $"M916 Pro 4K · {(pct.HasValue ? pct + "%" : "—")}{(charging ? " ⚡ charging" : "")} · {conn}";
+                    var conn = Loc.T((snap.Connection ?? snap.State?.Connection) == Hid.ConnectionKind.Wireless ? "conn.wireless" : "conn.wired");
+                    tip = Loc.F("tray.tip.online", (pct.HasValue ? pct + "%" : "—") + (charging ? " ⚡ " + Loc.T("tray.tip.charging") : ""), conn);
                     break;
-                case LinkStatus.Asleep: tip = $"M916 Pro 4K · asleep{(pct.HasValue ? $" · last {pct}%" : "")}"; break;
-                case LinkStatus.Disconnected: tip = "M916 Pro 4K · not connected"; break;
-                default: tip = "Better Redragon · searching…"; break;
+                case LinkStatus.Asleep: tip = pct.HasValue ? Loc.F("tray.tip.asleeplast", pct) : Loc.T("tray.tip.asleep"); break;
+                case LinkStatus.Disconnected: tip = Loc.T("tray.tip.disconnected"); break;
+                default: tip = Loc.T("tray.tip.searching"); break;
             }
             _icon.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
             if (key == _lastKey) return;

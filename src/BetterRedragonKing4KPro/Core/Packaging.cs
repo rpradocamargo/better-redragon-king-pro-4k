@@ -65,9 +65,9 @@ namespace BetterRedragonKing4KPro.Core
             if (!enabled) { t.Disable(); return; }
             var s = Run(() => t.RequestEnableAsync().AsTask());
             if (s == Windows.ApplicationModel.StartupTaskState.DisabledByUser)
-                throw new InvalidOperationException("Windows has startup turned off for this app. Turn it on in Settings > Apps > Startup.");
+                throw new InvalidOperationException(Loc.T("err.startupdisabled"));
             if (s == Windows.ApplicationModel.StartupTaskState.DisabledByPolicy)
-                throw new InvalidOperationException("Your organization's policy blocks startup apps.");
+                throw new InvalidOperationException(Loc.T("err.startuppolicy"));
         }
 
         // WinRT async calls complete on the thread pool, so waiting here can't deadlock the UI thread.

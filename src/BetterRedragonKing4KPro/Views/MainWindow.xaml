@@ -51,21 +51,21 @@
 
             <StackPanel DockPanel.Dock="Bottom">
                 <Button Style="{StaticResource SubtleButton}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding DonateUrl}"
-                        ToolTip="Support development with a PayPal donation" Margin="0,0,0,4">
+                        ToolTip="{v:T nav.donate.tip}" Margin="0,0,0,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" Width="20" Foreground="{DynamicResource Heart}"/>
-                        <TextBlock Text="Donate" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{v:T nav.donate}" Margin="12,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
-                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE713;" Content="Settings" IsChecked="{Binding IsSettings}" Margin="0"/>
+                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE713;" Content="{v:T nav.settings}" IsChecked="{Binding IsSettings}" Margin="0"/>
                 <Border Height="1" Background="{DynamicResource Divider}" Margin="4,12,4,0"/>
             </StackPanel>
 
             <StackPanel>
-                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE80F;" Content="Overview" IsChecked="{Binding IsOverview}"/>
-                <RadioButton Style="{StaticResource NavItem}" Tag="&#xEC4A;" Content="Performance" IsChecked="{Binding IsPerformance}"/>
-                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE962;" Content="Buttons" IsChecked="{Binding IsButtons}"/>
-                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE9E9;" Content="Advanced" IsChecked="{Binding IsAdvanced}"/>
+                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE80F;" Content="{v:T nav.overview}" IsChecked="{Binding IsOverview}"/>
+                <RadioButton Style="{StaticResource NavItem}" Tag="&#xEC4A;" Content="{v:T nav.performance}" IsChecked="{Binding IsPerformance}"/>
+                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE962;" Content="{v:T nav.buttons}" IsChecked="{Binding IsButtons}"/>
+                <RadioButton Style="{StaticResource NavItem}" Tag="&#xE9E9;" Content="{v:T nav.advanced}" IsChecked="{Binding IsAdvanced}"/>
             </StackPanel>
         </DockPanel>
 
@@ -79,9 +79,9 @@
 
             <!-- caption buttons -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
-                <Button Style="{StaticResource TitleBarButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="Minimize"/>
-                <Button Style="{StaticResource TitleBarButton}" x:Name="MaxButton" Content="&#xE922;" Click="OnMaximize" ToolTip="Maximize"/>
-                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnCloseToTray" ToolTip="Close to tray (keeps running)"/>
+                <Button Style="{StaticResource TitleBarButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="{v:T win.minimize}"/>
+                <Button Style="{StaticResource TitleBarButton}" x:Name="MaxButton" Content="&#xE922;" Click="OnMaximize" ToolTip="{v:T win.maximize}"/>
+                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnCloseToTray" ToolTip="{v:T win.close}"/>
             </StackPanel>
 
             <!-- page header: title left; a status line only when something needs saying; refresh -->
@@ -93,10 +93,10 @@
                         <Ellipse Width="6" Height="6" Fill="{Binding HeaderHintColor}" VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding HeaderHint}" Foreground="{DynamicResource TextDim}" FontSize="13" Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <Button Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}" ToolTip="Read everything from the mouse again" Padding="10,0" Height="32">
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding RefreshCommand}" ToolTip="{v:T win.refresh.tip}" Padding="10,0" Height="32">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="13"/>
-                            <TextBlock Text="Refresh" Margin="8,0,0,0" FontSize="13"/>
+                            <TextBlock Text="{v:T win.refresh}" Margin="8,0,0,0" FontSize="13"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -124,18 +124,18 @@
                                 </Grid>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="8,0,24,0">
                                     <TextBlock Text="Redragon K1ng M916 Pro 4K" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold"/>
-                                    <TextBlock Text="PAW3395 · 26,000 DPI · up to 4 kHz wireless" Style="{StaticResource Caption}" Margin="0,2,0,20"/>
+                                    <TextBlock Text="{v:T ov.specs}" Style="{StaticResource Caption}" Margin="0,2,0,20"/>
                                     <UniformGrid Columns="3">
                                         <StackPanel>
-                                            <TextBlock Text="Connection" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{v:T ov.connection}" Style="{StaticResource Label}"/>
                                             <TextBlock Text="{Binding ConnectionText}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
                                         <StackPanel>
-                                            <TextBlock Text="Firmware" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{v:T ov.firmware}" Style="{StaticResource Label}"/>
                                             <TextBlock Text="{Binding MouseFirmwareText}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <StackPanel>
-                                            <TextBlock Text="Receiver" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{v:T ov.receiver}" Style="{StaticResource Label}"/>
                                             <TextBlock Text="{Binding ReceiverFirmwareText}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </UniformGrid>
@@ -145,11 +145,11 @@
                                             <TextBlock Text="{Binding VidPid}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <StackPanel>
-                                            <TextBlock Text="Transport" Style="{StaticResource Label}"/>
-                                            <TextBlock Text="Native HID" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{v:T ov.transport}" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{v:T ov.transport.value}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <StackPanel>
-                                            <TextBlock Text="Status" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{v:T ov.status}" Style="{StaticResource Label}"/>
                                             <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                                                 <Ellipse Width="6" Height="6" Fill="{Binding StatusColor}" VerticalAlignment="Center"/>
                                                 <TextBlock Text="{Binding StatusText}" Margin="6,0,0,0"/>
@@ -170,7 +170,7 @@
                                         </Grid>
                                         <TextBlock Text="{Binding BatteryStateText}" HorizontalAlignment="Center" Margin="0,10,0,0"/>
                                         <TextBlock Style="{StaticResource Caption}" HorizontalAlignment="Center" Margin="0,2,0,0">
-                                            <Run Text="Updated "/><Run Text="{Binding LastSeenText, Mode=OneWay}"/>
+                                            <Run Text="{Binding UpdatedText, Mode=OneWay}"/>
                                         </TextBlock>
                                     </StackPanel>
                                 </Border>
@@ -179,47 +179,47 @@
 
                         <!-- live values; each tile jumps to where you change it -->
                         <UniformGrid Columns="5" Margin="-6,12,-6,0">
-                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="Change DPI stages">
+                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="{v:T ov.dpi.tip}">
                                 <StackPanel>
                                     <TextBlock Text="DPI" Style="{StaticResource Label}"/>
                                     <TextBlock Text="{Binding DpiText}" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                     <TextBlock Text="{Binding StageSummary}" Style="{StaticResource Caption}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="Change the polling rate">
+                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="{v:T ov.polling.tip}">
                                 <StackPanel>
-                                    <TextBlock Text="Polling" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{v:T ov.polling}" Style="{StaticResource Label}"/>
                                     <TextBlock Text="{Binding PollingText}" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                     <TextBlock Text="{Binding MaxPollingShort}" Style="{StaticResource Caption}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="Change the lift-off distance">
+                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="performance" ToolTip="{v:T ov.liftoff.tip}">
                                 <StackPanel>
-                                    <TextBlock Text="Lift-off" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{v:T ov.liftoff}" Style="{StaticResource Label}"/>
                                     <TextBlock Text="{Binding LiftOffText}" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                                    <TextBlock Text="sensor height" Style="{StaticResource Caption}"/>
+                                    <TextBlock Text="{v:T ov.liftoff.sub}" Style="{StaticResource Caption}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="advanced" ToolTip="Change click debounce">
+                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="advanced" ToolTip="{v:T ov.debounce.tip}">
                                 <StackPanel>
-                                    <TextBlock Text="Debounce" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{v:T ov.debounce}" Style="{StaticResource Label}"/>
                                     <TextBlock Text="{Binding DebounceText}" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                                    <TextBlock Text="click delay" Style="{StaticResource Caption}"/>
+                                    <TextBlock Text="{v:T ov.debounce.sub}" Style="{StaticResource Caption}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="advanced" ToolTip="Change the sleep timer">
+                            <Button Style="{StaticResource TileButton}" Margin="6,0" Command="{Binding NavCommand}" CommandParameter="advanced" ToolTip="{v:T ov.sleep.tip}">
                                 <StackPanel>
-                                    <TextBlock Text="Sleep" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{v:T ov.sleep}" Style="{StaticResource Label}"/>
                                     <TextBlock Text="{Binding SleepText}" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold" Margin="0,2,0,0"/>
-                                    <TextBlock Text="when idle" Style="{StaticResource Caption}"/>
+                                    <TextBlock Text="{v:T ov.sleep.sub}" Style="{StaticResource Caption}"/>
                                 </StackPanel>
                             </Button>
                         </UniformGrid>
 
                         <!-- button map at a glance -->
-                        <Button Style="{StaticResource TileButton}" Margin="0,12,0,0" Command="{Binding NavCommand}" CommandParameter="buttons" ToolTip="Remap buttons">
+                        <Button Style="{StaticResource TileButton}" Margin="0,12,0,0" Command="{Binding NavCommand}" CommandParameter="buttons" ToolTip="{v:T ov.buttons.tip}">
                             <StackPanel>
-                                <TextBlock Text="Buttons" Style="{StaticResource Label}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{v:T ov.buttons}" Style="{StaticResource Label}" Margin="0,0,0,8"/>
                                 <ItemsControl ItemsSource="{Binding Buttons}">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><UniformGrid Columns="6" Rows="1"/></ItemsPanelTemplate>
@@ -230,7 +230,7 @@
                                                 <Border Width="22" Height="22" CornerRadius="4" Background="{DynamicResource ControlFill}" BorderBrush="{DynamicResource ControlStrokeFlat}" BorderThickness="1">
                                                     <TextBlock Text="{Binding Glyph}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Action}" FontSize="13" Margin="8,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding ActionText}" FontSize="13" Margin="8,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
@@ -244,12 +244,13 @@
                         <Border Style="{StaticResource CardBorder}">
                             <StackPanel>
                                 <Grid>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="DPI stages" Style="{StaticResource BodyStrong}"/>
-                                        <TextBlock Text="The DPI button cycles through the enabled stages. Pick one to edit it." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                        <TextBlock Text="{v:T perf.stages}" Style="{StaticResource BodyStrong}"/>
+                                        <TextBlock Text="{v:T perf.stages.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                        <TextBlock Text="Enabled" Foreground="{DynamicResource Muted}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="{v:T perf.enabled}" Foreground="{DynamicResource Muted}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"/>
                                         <ListBox Style="{StaticResource Segmented}" ItemContainerStyle="{StaticResource SegmentItemCompact}" ItemsSource="{Binding StageCountOptions}" SelectedValue="{Binding StageCount}"/>
                                     </StackPanel>
                                 </Grid>
@@ -273,8 +274,8 @@
                                                         <Border x:Name="b" Margin="3,0" CornerRadius="6" Background="{DynamicResource ControlFill}" BorderBrush="{DynamicResource ControlStroke}" BorderThickness="1" Padding="10,7" Height="56">
                                                             <StackPanel VerticalAlignment="Center">
                                                                 <Grid>
-                                                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="12"><Run Text="Stage "/><Run Text="{Binding Number, Mode=OneWay}"/></TextBlock>
-                                                                    <TextBlock x:Name="act" Text="Active" Foreground="{DynamicResource Accent}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right" Visibility="Collapsed"/>
+                                                                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" Text="{Binding Label}"/>
+                                                                    <TextBlock x:Name="act" Text="{v:T perf.active}" Foreground="{DynamicResource Accent}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right" Visibility="Collapsed"/>
                                                                 </Grid>
                                                                 <TextBlock Text="{Binding DpiText}" FontFamily="{StaticResource DisplayFont}" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                                             </StackPanel>
@@ -307,7 +308,7 @@
                                 <Grid>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding SelectedStageLabel}" Foreground="{DynamicResource Muted}" FontSize="13" VerticalAlignment="Bottom" Margin="0,0,12,5"/>
-                                        <TextBlock Text="{Binding EditDpi, StringFormat={}{0:N0}}" FontFamily="{StaticResource DisplayFont}" FontSize="28" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding EditDpiDisplay}" FontFamily="{StaticResource DisplayFont}" FontSize="28" FontWeight="SemiBold"/>
                                         <TextBlock Text="DPI" Foreground="{DynamicResource Muted}" FontSize="13" Margin="6,0,0,5" VerticalAlignment="Bottom"/>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -315,11 +316,11 @@
                                         <TextBox Style="{StaticResource DarkTextBox}" Width="84" Margin="6,0" TextAlignment="Center" x:Name="DpiBox"
                                                  Text="{Binding EditDpiText, UpdateSourceTrigger=LostFocus}" KeyDown="OnDpiBoxKey"/>
                                         <Button Style="{StaticResource GhostButton}" Content="+50" Command="{Binding NudgeCommand}" CommandParameter="50" Width="48" Padding="0"/>
-                                        <Button Margin="12,0,0,0" Command="{Binding SetActiveStageCommand}" Content="Make active" Width="112">
+                                        <Button Margin="12,0,0,0" Command="{Binding SetActiveStageCommand}" Content="{v:T perf.makeactive}" MinWidth="112" Padding="14,0">
                                             <Button.Style>
                                                 <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding SelectedIsActive}" Value="True"><Setter Property="IsEnabled" Value="False"/><Setter Property="Content" Value="Active stage"/></DataTrigger>
+                                                        <DataTrigger Binding="{Binding SelectedIsActive}" Value="True"><Setter Property="IsEnabled" Value="False"/><Setter Property="Content" Value="{v:T perf.activestage}"/></DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </Button.Style>
@@ -330,15 +331,17 @@
                                         IsSnapToTickEnabled="True" Value="{Binding EditDpi}" Margin="0,10,0,0"/>
                                 <Grid Margin="0,8,0,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Style="{StaticResource ChipButton}" Content="400" Command="{Binding PresetCommand}" CommandParameter="400" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="800" Command="{Binding PresetCommand}" CommandParameter="800" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="1,600" Command="{Binding PresetCommand}" CommandParameter="1600" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="3,200" Command="{Binding PresetCommand}" CommandParameter="3200" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="6,400" Command="{Binding PresetCommand}" CommandParameter="6400" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="12,800" Command="{Binding PresetCommand}" CommandParameter="12800" Margin="0,0,6,0"/>
-                                        <Button Style="{StaticResource ChipButton}" Content="26,000" Command="{Binding PresetCommand}" CommandParameter="26000"/>
+                                        <ItemsControl ItemsSource="{Binding DpiPresets}">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource ChipButton}" Content="{Binding Label}" CommandParameter="{Binding Value}" Margin="0,0,6,0"
+                                                            Command="{Binding DataContext.PresetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
                                     </StackPanel>
-                                    <TextBlock Text="50 – 26,000 in steps of 50" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{v:T perf.range}" Style="{StaticResource Caption}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -347,20 +350,22 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Polling rate"/>
-                                            <TextBlock Text="2K and 4K need the 2.4 GHz receiver and use more battery." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T perf.polling}"/>
+                                            <TextBlock Text="{v:T perf.polling.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ListBox Style="{StaticResource Segmented}" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding PollingOptions}" SelectedValue="{Binding PollingHz}"/>
+                                        <ListBox Style="{StaticResource Segmented}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding PollingOptions}" SelectedValue="{Binding PollingHz}"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Lift-off distance"/>
-                                            <TextBlock Text="How high you can lift the mouse before it stops tracking." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T perf.liftoff}"/>
+                                            <TextBlock Text="{v:T perf.liftoff.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ListBox Style="{StaticResource Segmented}" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding LiftOffOptions}" SelectedValue="{Binding LiftOff}"/>
+                                        <ListBox Style="{StaticResource Segmented}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding LiftOffOptions}" SelectedValue="{Binding LiftOff}"/>
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -389,8 +394,8 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}" MinHeight="0" Padding="16,14,16,12">
                                     <StackPanel>
-                                        <TextBlock Text="Button assignments" Style="{StaticResource BodyStrong}"/>
-                                        <TextBlock Text="Saved in the mouse, so they work on any PC. One button always stays on Left Click." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{v:T btn.title}" Style="{StaticResource BodyStrong}"/>
+                                        <TextBlock Text="{v:T btn.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Border>
                                 <ItemsControl ItemsSource="{Binding Buttons}">
@@ -406,7 +411,7 @@
                                                     </StackPanel>
                                                     <ComboBox Style="{StaticResource DarkCombo}" HorizontalAlignment="Right" VerticalAlignment="Center" Width="200"
                                                               ItemsSource="{Binding DataContext.ActionOptions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                              SelectedItem="{Binding Action}"/>
+                                                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Action}"/>
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
@@ -428,8 +433,8 @@
                                             <ColumnDefinition Width="56"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Click debounce"/>
-                                            <TextBlock Text="Lower is faster. Raise it if a switch double-clicks." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{v:T adv.debounce}"/>
+                                            <TextBlock Text="{v:T adv.debounce.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
                                         <Slider Grid.Column="1" Style="{StaticResource AccentSlider}" Minimum="0" Maximum="15" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="1"
                                                 Value="{Binding Debounce}" VerticalAlignment="Center"/>
@@ -438,11 +443,12 @@
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Sleep timer"/>
-                                            <TextBlock Text="Idle time before the mouse sleeps. Move it or click to wake it." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T adv.sleep}"/>
+                                            <TextBlock Text="{v:T adv.sleep.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ListBox Style="{StaticResource Segmented}" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding SleepOptions}" SelectedValue="{Binding SleepUnits}"/>
+                                        <ListBox Style="{StaticResource Segmented}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding SleepOptions}" SelectedValue="{Binding SleepUnits}"/>
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -452,38 +458,42 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Motion Sync"/>
-                                            <TextBlock Text="Lines sensor frames up with USB polls for smoother tracking, at a tiny delay." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T adv.motionsync}"/>
+                                            <TextBlock Text="{v:T adv.motionsync.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding MotionSync}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding MotionSync}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Angle snapping"/>
-                                            <TextBlock Text="Straightens nearly horizontal and vertical movements. Usually off for gaming." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T adv.anglesnap}"/>
+                                            <TextBlock Text="{v:T adv.anglesnap.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AngleSnapping}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AngleSnapping}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Ripple control"/>
-                                            <TextBlock Text="Smooths jitter at very high DPI, at the cost of raw precision." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T adv.ripple}"/>
+                                            <TextBlock Text="{v:T adv.ripple.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding RippleControl}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding RippleControl}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="High-performance mode"/>
-                                            <TextBlock Text="Keeps the sensor fully awake for the lowest latency. Uses noticeably more battery." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T adv.perf}"/>
+                                            <TextBlock Text="{v:T adv.perf.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding PerformanceMode}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding PerformanceMode}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -496,38 +506,53 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="App theme"/>
-                                            <TextBlock Text="System follows the Windows light or dark mode." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.language}"/>
+                                            <TextBlock Text="{v:T set.language.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ListBox Style="{StaticResource Segmented}" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding ThemeOptions}" SelectedValue="{Binding Theme}"/>
+                                        <ComboBox Style="{StaticResource DarkCombo}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Width="220"
+                                                  ItemsSource="{Binding LanguageOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Language}"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Start with Windows"/>
-                                            <TextBlock Text="Starts quietly in the tray when you sign in." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.theme}"/>
+                                            <TextBlock Text="{v:T set.theme.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartWithWindows}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <ListBox Style="{StaticResource Segmented}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding ThemeOptions}" SelectedValue="{Binding Theme}"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Battery percentage in tray icon"/>
-                                            <TextBlock Text="Show the number instead of the battery glyph." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.startup}"/>
+                                            <TextBlock Text="{v:T set.startup.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding TrayShowsPercent}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartWithWindows}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Background refresh"/>
-                                            <TextBlock Text="How often the battery is read while only the tray icon runs." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.traypercent}"/>
+                                            <TextBlock Text="{v:T set.traypercent.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <ListBox Style="{StaticResource Segmented}" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding IntervalOptions}" SelectedValue="{Binding BackgroundInterval}"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding TrayShowsPercent}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                                <Border Style="{StaticResource Row}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.interval}"/>
+                                            <TextBlock Text="{v:T set.interval.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <ListBox Style="{StaticResource Segmented}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" ItemsSource="{Binding IntervalOptions}" SelectedValue="{Binding BackgroundInterval}"/>
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -537,11 +562,12 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                            <TextBlock Text="Low-battery alert"/>
-                                            <TextBlock Text="A Windows notification when the battery drops to this level." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.low}"/>
+                                            <TextBlock Text="{v:T set.low.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <ListBox Style="{StaticResource Segmented}" ItemsSource="{Binding ThresholdOptions}" SelectedValue="{Binding LowBatteryThreshold}"
                                                      IsEnabled="{Binding LowBatteryAlert}" Margin="0,0,16,0"/>
                                             <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding LowBatteryAlert}" VerticalAlignment="Center"/>
@@ -550,11 +576,12 @@
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel VerticalAlignment="Center" Margin="0,0,64,0">
-                                            <TextBlock Text="Fully-charged alert"/>
-                                            <TextBlock Text="Let me know when the mouse reaches 100% on the cable." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                                            <TextBlock Text="{v:T set.full}"/>
+                                            <TextBlock Text="{v:T set.full.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                         </StackPanel>
-                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ChargedAlert}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ChargedAlert}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                 </Border>
                             </StackPanel>
@@ -564,33 +591,35 @@
                             <StackPanel>
                                 <Border Style="{StaticResource RowFirst}">
                                     <Grid>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,200,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
                                             <Image Source="/Assets/logo.png" Width="28" Height="28" VerticalAlignment="Center"/>
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock><Run Text="Better Redragon King Pro 4K "/><Run Text="{Binding Version, Mode=OneWay}" Foreground="{DynamicResource Muted}"/></TextBlock>
-                                                <TextBlock Text="Open source. No services, telemetry or admin rights. Not affiliated with Redragon." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="{v:T set.about}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <Button Style="{StaticResource GhostButton}" Content="GitHub" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/rpradocamargo/better-redragon-king-pro-4k" Margin="0,0,8,0"/>
-                                            <Button Style="{StaticResource GhostButton}" Content="Releases" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/rpradocamargo/better-redragon-king-pro-4k/releases"/>
+                                            <Button Style="{StaticResource GhostButton}" Content="{v:T set.releases}" Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/rpradocamargo/better-redragon-king-pro-4k/releases"/>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
                                 <Border Style="{StaticResource Row}">
                                     <Grid>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,200,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,24,0">
                                             <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" FontSize="18" Foreground="{DynamicResource Heart}" Width="28" TextAlignment="Center"/>
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock Text="Support development"/>
-                                                <TextBlock Text="Free and open source. If it saved you from the official driver, a donation keeps it going." Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                                                <TextBlock Text="{v:T set.support}"/>
+                                                <TextBlock Text="{v:T set.support.hint}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                                                Command="{Binding OpenUrlCommand}" CommandParameter="{Binding DonateUrl}" ToolTip="Opens PayPal in your browser">
+                                        <Button Style="{StaticResource PrimaryButton}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Command="{Binding OpenUrlCommand}" CommandParameter="{Binding DonateUrl}" ToolTip="{v:T set.donate.tip}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" FontSize="14"/>
-                                                <TextBlock Text="Donate with PayPal" Margin="8,0,0,0"/>
+                                                <TextBlock Text="{v:T set.donate}" Margin="8,0,0,0"/>
                                             </StackPanel>
                                         </Button>
                                     </Grid>

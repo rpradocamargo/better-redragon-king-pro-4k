@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: 日本語
+
+nav.overview = 概要
+nav.performance = パフォーマンス
+nav.buttons = ボタン
+nav.advanced = 詳細設定
+nav.settings = 設定
+nav.donate = 寄付
+nav.donate.tip = PayPal での寄付で開発を支援する
+
+win.minimize = 最小化
+win.maximize = 最大化
+win.close = 通知領域へ閉じる（実行は継続）
+win.refresh = 更新
+win.refresh.tip = マウスからすべての値を再読み込み
+
+ov.specs = PAW3395 · 26,000 DPI · ワイヤレス最大 4 kHz
+ov.connection = 接続
+ov.firmware = ファームウェア
+ov.receiver = レシーバー
+ov.transport = 通信方式
+ov.transport.value = ネイティブ HID
+ov.status = 状態
+ov.updated = 更新: {0}
+ov.dpi.tip = DPI ステージを変更
+ov.polling = ポーリング
+ov.polling.tip = ポーリングレートを変更
+ov.liftoff = リフトオフ
+ov.liftoff.sub = センサーの高さ
+ov.liftoff.tip = リフトオフ距離を変更
+ov.debounce = デバウンス
+ov.debounce.sub = クリック遅延
+ov.debounce.tip = クリックのデバウンスを変更
+ov.sleep = スリープ
+ov.sleep.sub = 無操作時
+ov.sleep.tip = スリープタイマーを変更
+ov.buttons = ボタン
+ov.buttons.tip = ボタンを割り当て直す
+ov.stage = ステージ {0} / {1}
+ov.maxpolling = 最大 {0} Hz
+
+perf.stages = DPI ステージ
+perf.stages.hint = DPI ボタンで有効なステージを順に切り替えます。編集するステージを選んでください。
+perf.enabled = 有効数
+perf.stage = ステージ {0}
+perf.active = 使用中
+perf.makeactive = 使用する
+perf.activestage = 使用中のステージ
+perf.range = 50 – 26,000（50 刻み）
+perf.polling = ポーリングレート
+perf.polling.hint = 2K と 4K は 2.4 GHz レシーバーが必要で、バッテリー消費が増えます。
+perf.liftoff = リフトオフ距離
+perf.liftoff.hint = マウスを持ち上げたとき、トラッキングが止まる高さです。
+
+lift.Low = 低
+lift.Medium = 中
+lift.High = 高
+
+btn.title = ボタンの割り当て
+btn.hint = マウス本体に保存されるので、どの PC でも使えます。左クリックのボタンは必ず 1 つ残ります。
+btn.name.0 = 左ボタン
+btn.name.1 = 右ボタン
+btn.name.2 = ホイールクリック
+btn.name.3 = サイド · 戻る
+btn.name.4 = サイド · 進む
+btn.name.5 = DPI ボタン
+
+act.Left Click = 左クリック
+act.Right Click = 右クリック
+act.Middle Click = 中クリック
+act.Backward = 戻る
+act.Forward = 進む
+act.DPI Loop = DPI 切り替え
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = 無効
+act.Custom = カスタム
+
+adv.debounce = クリックのデバウンス
+adv.debounce.hint = 低いほど速くなります。スイッチがダブルクリックする場合は上げてください。
+adv.sleep = スリープタイマー
+adv.sleep.hint = マウスがスリープするまでの無操作時間です。動かすかクリックすると復帰します。
+adv.motionsync = Motion Sync
+adv.motionsync.hint = センサーのフレームを USB のポーリングに合わせ、ごくわずかな遅延でより滑らかに追従します。
+adv.anglesnap = 直線補正
+adv.anglesnap.hint = ほぼ水平・垂直の動きをまっすぐにします。ゲームでは通常オフです。
+adv.ripple = リップルコントロール
+adv.ripple.hint = 非常に高い DPI でのブレを抑えます。生の精度は少し下がります。
+adv.perf = 高性能モード
+adv.perf.hint = センサーを常に動作させ、遅延を最小にします。バッテリー消費がかなり増えます。
+
+unit.s = {0} 秒
+unit.min = {0} 分
+unit.ms = {0} ms
+
+set.language = 言語
+set.language.hint = 「システム」は Windows の表示言語を使います。
+set.language.system = システム（{0}）
+set.theme = アプリのテーマ
+set.theme.hint = 「システム」は Windows のライト/ダークモードに従います。
+theme.System = システム
+theme.Light = ライト
+theme.Dark = ダーク
+set.startup = Windows と同時に起動
+set.startup.hint = サインイン時に通知領域で静かに起動します。
+set.traypercent = 通知領域アイコンにバッテリー残量を表示
+set.traypercent.hint = バッテリーの記号の代わりに数値を表示します。
+set.interval = バックグラウンド更新
+set.interval.hint = 通知領域アイコンだけが動いているときに、バッテリーを読む間隔です。
+set.low = バッテリー低下の通知
+set.low.hint = バッテリーがこの値まで下がると Windows で通知します。
+set.full = 充電完了の通知
+set.full.hint = ケーブル接続中に 100% になったら知らせます。
+set.about = オープンソース。サービス、テレメトリ、管理者権限は不要です。Redragon とは関係ありません。
+set.releases = リリース
+set.support = 開発を支援
+set.support.hint = 無料のオープンソースです。公式ドライバーから解放されたなら、寄付が開発の継続を助けます。
+set.donate = PayPal で寄付
+set.donate.tip = ブラウザーで PayPal を開きます
+
+status.connected = 接続済み
+status.asleep = スリープ中
+status.disconnected = 未接続
+status.searching = 検索中…
+conn.wireless = 2.4 GHz レシーバー
+conn.wired = USB ケーブル
+battery.unknown = 不明
+battery.lastknown = 前回の値
+battery.charging = 充電中
+battery.onbattery = バッテリー駆動
+battery.discharging = 放電中
+time.justnow = たった今
+time.secondsago = {0} 秒前
+time.minutesago = {0} 分前
+
+hint.saving = マウスに保存中…
+hint.asleep = マウスはスリープ中です。動かすと復帰します
+hint.disconnected = ケーブルか 2.4 GHz レシーバーを接続してください
+hint.searching = マウスを探しています…
+msg.searching = マウスを探しています…
+msg.offline = マウスがスリープ中か、電波が届きません。動かすかボタンを押してください。
+msg.notconnected = マウスが接続されていません。
+
+toast.stages = 有効な DPI ステージ: {0}
+toast.stagedpi = ステージ {0} を {1} DPI に設定しました
+toast.stagedisabled = ステージ {0} は無効です。先にステージ数を増やしてください。
+toast.stageactive = ステージ {0} を使用中にしました
+toast.polling = ポーリングレートを {0} Hz に設定しました
+toast.liftoff = リフトオフ距離: {0}
+toast.debounce = デバウンスを {0} ms に設定しました
+toast.on = {0}: オン
+toast.off = {0}: オフ
+toast.sleep = 無操作 {0} でスリープ
+toast.button = {0} → {1}
+toast.failed = 保存できませんでした。{0}
+
+fly.lastseen = 最終確認
+fly.settings = 設定
+fly.close = 閉じる
+fly.open = Better Redragon を開く
+fly.quit = 終了
+
+tray.open = Better Redragon を開く
+tray.refresh = 今すぐ更新
+tray.startup = Windows と同時に起動
+tray.donate = 寄付…
+tray.quit = 終了
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = 充電中
+tray.tip.asleep = M916 Pro 4K · スリープ中
+tray.tip.asleeplast = M916 Pro 4K · スリープ中 · 前回 {0}%
+tray.tip.disconnected = M916 Pro 4K · 未接続
+tray.tip.searching = Better Redragon · 検索中…
+
+note.ready.title = Better Redragon の準備ができました
+note.ready.text = このアカウントにインストールし、Windows と同時に起動するよう設定しました。時計の横の通知領域にあります。
+note.low.title = マウスのバッテリー残量が少なくなっています
+note.low.text = M916 Pro 4K の残量は {0}% です。ケーブルを接続して充電してください。
+note.full.title = マウスの充電が完了しました
+note.full.text = M916 Pro 4K は 100% です。
+note.tray.title = 通知領域で実行中です
+note.tray.text = Better Redragon はバッテリーの監視を続けます。終了するには通知領域のアイコンを右クリックします。
+note.removed = Better Redragon King Pro 4K を削除しました。マウスはすべての設定を本体のメモリに保持しています。
+
+err.startupdisabled = Windows でこのアプリのスタートアップが無効になっています。設定 > アプリ > スタートアップ でオンにしてください。
+err.startuppolicy = 組織のポリシーでスタートアップアプリがブロックされています。

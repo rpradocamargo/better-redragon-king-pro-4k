@@ -40,7 +40,7 @@ namespace BetterRedragonKing4KPro.Hid
 
     public sealed class MouseOfflineException : Exception
     {
-        public MouseOfflineException() : base("The mouse is asleep or out of range. Move it or click a button.") { }
+        public MouseOfflineException() : base("msg.offline") { }
     }
 
     /// <summary>

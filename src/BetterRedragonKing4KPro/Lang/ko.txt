@@ -1,0 +1,186 @@
+# Better Redragon King Pro 4K: 한국어
+
+nav.overview = 개요
+nav.performance = 성능
+nav.buttons = 버튼
+nav.advanced = 고급
+nav.settings = 설정
+nav.donate = 후원
+nav.donate.tip = PayPal 후원으로 개발 지원하기
+
+win.minimize = 최소화
+win.maximize = 최대화
+win.close = 트레이로 닫기 (계속 실행)
+win.refresh = 새로 고침
+win.refresh.tip = 마우스에서 모든 값을 다시 읽기
+
+ov.specs = PAW3395 · 26,000 DPI · 무선 최대 4 kHz
+ov.connection = 연결
+ov.firmware = 펌웨어
+ov.receiver = 리시버
+ov.transport = 통신 방식
+ov.transport.value = 네이티브 HID
+ov.status = 상태
+ov.updated = 업데이트: {0}
+ov.dpi.tip = DPI 단계 변경
+ov.polling = 폴링
+ov.polling.tip = 폴링 레이트 변경
+ov.liftoff = 리프트오프
+ov.liftoff.sub = 센서 높이
+ov.liftoff.tip = 리프트오프 거리 변경
+ov.debounce = 디바운스
+ov.debounce.sub = 클릭 지연
+ov.debounce.tip = 클릭 디바운스 변경
+ov.sleep = 절전
+ov.sleep.sub = 유휴 시
+ov.sleep.tip = 절전 타이머 변경
+ov.buttons = 버튼
+ov.buttons.tip = 버튼 재지정
+ov.stage = {1}단계 중 {0}단계
+ov.maxpolling = 최대 {0} Hz
+
+perf.stages = DPI 단계
+perf.stages.hint = DPI 버튼은 활성화된 단계를 차례로 바꿉니다. 편집할 단계를 선택하세요.
+perf.enabled = 활성
+perf.stage = {0}단계
+perf.active = 사용 중
+perf.makeactive = 사용하기
+perf.activestage = 사용 중인 단계
+perf.range = 50 – 26,000 (50 단위)
+perf.polling = 폴링 레이트
+perf.polling.hint = 2K와 4K는 2.4 GHz 리시버가 필요하며 배터리를 더 씁니다.
+perf.liftoff = 리프트오프 거리
+perf.liftoff.hint = 마우스를 들어 올렸을 때 추적이 멈추는 높이입니다.
+
+lift.Low = 낮음
+lift.Medium = 중간
+lift.High = 높음
+
+btn.title = 버튼 할당
+btn.hint = 마우스에 저장되어 어느 PC에서나 작동합니다. 버튼 하나는 항상 왼쪽 클릭으로 남습니다.
+btn.name.0 = 왼쪽 버튼
+btn.name.1 = 오른쪽 버튼
+btn.name.2 = 휠 클릭
+btn.name.3 = 측면 · 뒤로
+btn.name.4 = 측면 · 앞으로
+btn.name.5 = DPI 버튼
+
+act.Left Click = 왼쪽 클릭
+act.Right Click = 오른쪽 클릭
+act.Middle Click = 가운데 클릭
+act.Backward = 뒤로
+act.Forward = 앞으로
+act.DPI Loop = DPI 순환
+act.DPI+ = DPI +
+act.DPI- = DPI −
+act.Disable = 사용 안 함
+act.Custom = 사용자 지정
+
+adv.debounce = 클릭 디바운스
+adv.debounce.hint = 낮을수록 빠릅니다. 스위치가 더블 클릭되면 값을 올리세요.
+adv.sleep = 절전 타이머
+adv.sleep.hint = 마우스가 절전 모드로 들어가기까지의 유휴 시간입니다. 움직이거나 클릭하면 깨어납니다.
+adv.motionsync = Motion Sync
+adv.motionsync.hint = 센서 프레임을 USB 폴링에 맞춰 아주 작은 지연으로 더 부드럽게 추적합니다.
+adv.anglesnap = 직선 보정
+adv.anglesnap.hint = 거의 수평이나 수직인 움직임을 곧게 만듭니다. 게임에서는 보통 끕니다.
+adv.ripple = 리플 컨트롤
+adv.ripple.hint = 매우 높은 DPI에서 떨림을 줄이지만 순수 정밀도는 조금 떨어집니다.
+adv.perf = 고성능 모드
+adv.perf.hint = 센서를 항상 깨워 두어 지연을 최소화합니다. 배터리를 눈에 띄게 더 씁니다.
+
+unit.s = {0}초
+unit.min = {0}분
+unit.ms = {0} ms
+
+set.language = 언어
+set.language.hint = 시스템은 Windows 표시 언어를 사용합니다.
+set.language.system = 시스템 ({0})
+set.theme = 앱 테마
+set.theme.hint = 시스템은 Windows의 라이트/다크 모드를 따릅니다.
+theme.System = 시스템
+theme.Light = 라이트
+theme.Dark = 다크
+set.startup = Windows 시작 시 실행
+set.startup.hint = 로그인하면 트레이에서 조용히 시작합니다.
+set.traypercent = 트레이 아이콘에 배터리 퍼센트 표시
+set.traypercent.hint = 배터리 기호 대신 숫자를 표시합니다.
+set.interval = 백그라운드 새로 고침
+set.interval.hint = 트레이 아이콘만 실행 중일 때 배터리를 읽는 간격입니다.
+set.low = 배터리 부족 알림
+set.low.hint = 배터리가 이 수준으로 떨어지면 Windows 알림을 표시합니다.
+set.full = 충전 완료 알림
+set.full.hint = 케이블로 충전해 100%가 되면 알려 줍니다.
+set.about = 오픈 소스. 서비스, 원격 분석, 관리자 권한이 없습니다. Redragon과 관련이 없습니다.
+set.releases = 릴리스
+set.support = 개발 지원
+set.support.hint = 무료 오픈 소스입니다. 공식 드라이버에서 벗어나는 데 도움이 되었다면 후원이 개발을 이어 가게 합니다.
+set.donate = PayPal로 후원
+set.donate.tip = 브라우저에서 PayPal을 엽니다
+
+status.connected = 연결됨
+status.asleep = 절전 중
+status.disconnected = 연결 안 됨
+status.searching = 검색 중…
+conn.wireless = 2.4 GHz 리시버
+conn.wired = USB 케이블
+battery.unknown = 알 수 없음
+battery.lastknown = 마지막 값
+battery.charging = 충전 중
+battery.onbattery = 배터리 사용 중
+battery.discharging = 방전 중
+time.justnow = 방금
+time.secondsago = {0}초 전
+time.minutesago = {0}분 전
+
+hint.saving = 마우스에 저장하는 중…
+hint.asleep = 마우스가 절전 중입니다. 움직여서 깨우세요
+hint.disconnected = 케이블이나 2.4 GHz 리시버를 연결하세요
+hint.searching = 마우스를 찾는 중…
+msg.searching = 마우스를 찾는 중…
+msg.offline = 마우스가 절전 중이거나 범위를 벗어났습니다. 움직이거나 버튼을 누르세요.
+msg.notconnected = 마우스가 연결되어 있지 않습니다.
+
+toast.stages = 활성 DPI 단계: {0}
+toast.stagedpi = {0}단계를 {1} DPI로 설정했습니다
+toast.stagedisabled = {0}단계가 비활성화되어 있습니다. 먼저 단계 수를 늘리세요.
+toast.stageactive = 이제 {0}단계를 사용합니다
+toast.polling = 폴링 레이트를 {0} Hz로 설정했습니다
+toast.liftoff = 리프트오프 거리: {0}
+toast.debounce = 디바운스를 {0} ms로 설정했습니다
+toast.on = {0}: 켜짐
+toast.off = {0}: 꺼짐
+toast.sleep = {0} 유휴 후 절전
+toast.button = {0} → {1}
+toast.failed = 저장하지 못했습니다. {0}
+
+fly.lastseen = 마지막 확인
+fly.settings = 설정
+fly.close = 닫기
+fly.open = Better Redragon 열기
+fly.quit = 종료
+
+tray.open = Better Redragon 열기
+tray.refresh = 지금 새로 고침
+tray.startup = Windows 시작 시 실행
+tray.donate = 후원…
+tray.quit = 종료
+tray.tip.online = M916 Pro 4K · {0} · {1}
+tray.tip.charging = 충전 중
+tray.tip.asleep = M916 Pro 4K · 절전 중
+tray.tip.asleeplast = M916 Pro 4K · 절전 중 · 마지막 {0}%
+tray.tip.disconnected = M916 Pro 4K · 연결 안 됨
+tray.tip.searching = Better Redragon · 검색 중…
+
+note.ready.title = Better Redragon 준비 완료
+note.ready.text = 내 계정에 설치되었고 Windows 시작 시 실행됩니다. 시계 옆 트레이에서 찾을 수 있습니다.
+note.low.title = 마우스 배터리 부족
+note.low.text = M916 Pro 4K 배터리가 {0}%입니다. 케이블을 연결해 충전하세요.
+note.full.title = 마우스 충전 완료
+note.full.text = M916 Pro 4K 배터리가 100%입니다.
+note.tray.title = 트레이에서 계속 실행 중
+note.tray.text = Better Redragon이 배터리를 계속 확인합니다. 종료하려면 트레이 아이콘을 마우스 오른쪽 버튼으로 클릭하세요.
+note.removed = Better Redragon King Pro 4K를 제거했습니다. 마우스는 모든 설정을 자체 메모리에 보관합니다.
+
+err.startupdisabled = Windows에서 이 앱의 시작 프로그램이 꺼져 있습니다. 설정 > 앱 > 시작 프로그램에서 켜세요.
+err.startuppolicy = 조직 정책에서 시작 프로그램을 차단하고 있습니다.
