@@ -1,5 +1,10 @@
 # Better Redragon King Pro 4K: 한국어
 
+top.theme.dark = 다크 테마
+top.theme.light = 라이트 테마
+top.theme.tip = 라이트와 다크 테마 전환
+top.language.tip = 앱 언어
+
 nav.overview = 개요
 nav.performance = 성능
 nav.buttons = 버튼

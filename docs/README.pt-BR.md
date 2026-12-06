@@ -58,8 +58,8 @@ O driver oficial da Redragon é pesado, lento e deixa o PC visivelmente mais len
 - **Avançado:** debounce do clique (0–15 ms), Motion Sync, correção de ângulo, ripple control, modo de alto desempenho e tempo de suspensão.
 - **Gravações verificadas.** Cada mudança é lida de volta da memória do mouse e você é avisado se ela não pegou.
 - **Lembra a última leitura da bateria**, então a bandeja continua útil enquanto o mouse dorme.
-- **10 idiomas.** Segue o idioma de exibição do Windows; escolha outro em *Configurações → Idioma*.
-- **Visual Fluent do Windows 11, claro e escuro.** Segue o modo do Windows por padrão; escolha Claro ou Escuro em *Configurações → Tema do app*.
+- **10 idiomas.** Segue o idioma de exibição do Windows; escolha outro no topo da janela ou em *Configurações → Idioma*.
+- **Visual Fluent do Windows 11, claro e escuro.** Segue o modo do Windows por padrão; o botão no topo da janela alterna entre claro e escuro.
 
 | Desempenho | Configurações |
 |---|---|
@@ -67,7 +67,7 @@ O driver oficial da Redragon é pesado, lento e deixa o PC visivelmente mais len
 
 ## Apoio
 
-O Better Redragon é gratuito e de código aberto. Se ele te ajudou, você pode [**doar pelo PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). O app também tem um botão *Doar* na barra lateral e no menu da bandeja.
+O Better Redragon é gratuito e de código aberto. Se ele te ajudou, você pode [**doar pelo PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). O app também tem um botão *Doar* no topo da janela e no menu da bandeja.
 
 ## Instalação
 

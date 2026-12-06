@@ -50,13 +50,6 @@
             </StackPanel>
 
             <StackPanel DockPanel.Dock="Bottom">
-                <Button Style="{StaticResource SubtleButton}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding DonateUrl}"
-                        ToolTip="{v:T nav.donate.tip}" Margin="0,0,0,4">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" Width="20" Foreground="{DynamicResource Heart}"/>
-                        <TextBlock Text="{v:T nav.donate}" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
                 <RadioButton Style="{StaticResource NavItem}" Tag="&#xE713;" Content="{v:T nav.settings}" IsChecked="{Binding IsSettings}" Margin="0"/>
                 <Border Height="1" Background="{DynamicResource Divider}" Margin="4,12,4,0"/>
             </StackPanel>
@@ -77,8 +70,49 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- caption buttons -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+            <!-- top bar, on every page: language, theme, donate, then the caption buttons -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="40" WindowChrome.IsHitTestVisibleInChrome="True">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{v:T top.language.tip}">
+                    <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="TopLanguage" Style="{StaticResource DarkCombo}" MinWidth="0" Width="176" Height="28" FontSize="13" VerticalAlignment="Center"
+                              ItemsSource="{Binding LanguageOptions}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Language}"/>
+                </StackPanel>
+
+                <Button Command="{Binding ToggleThemeCommand}" ToolTip="{v:T top.theme.tip}" Cursor="Hand" Margin="16,0,0,0" VerticalAlignment="Center" Focusable="False">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="Transparent" CornerRadius="6" Padding="8,4">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="moon" Text="&#xE708;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                                    <Border Width="38" Height="20" CornerRadius="10" Margin="8,0" Background="{DynamicResource Track}" BorderBrush="{DynamicResource ControlStroke}" BorderThickness="1">
+                                        <Ellipse x:Name="knob" Width="14" Height="14" Margin="3,0" Fill="{DynamicResource Accent}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="sun" Text="&#xE706;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding ThemeLabel}" FontSize="13" Margin="10,0,0,0" Foreground="{DynamicResource Text}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                    <Setter TargetName="knob" Property="HorizontalAlignment" Value="Left"/>
+                                    <Setter TargetName="moon" Property="Foreground" Value="{DynamicResource Accent}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsDarkTheme}" Value="False">
+                                    <Setter TargetName="sun" Property="Foreground" Value="{DynamicResource Accent}"/>
+                                </DataTrigger>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="{DynamicResource ControlFill}"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Style="{StaticResource GhostButton}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding DonateUrl}" ToolTip="{v:T nav.donate.tip}"
+                        Height="28" Padding="10,0" Margin="12,0,12,0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xEB51;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource Heart}"/>
+                        <TextBlock Text="{v:T nav.donate}" Margin="8,0,0,0" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+
                 <Button Style="{StaticResource TitleBarButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="{v:T win.minimize}"/>
                 <Button Style="{StaticResource TitleBarButton}" x:Name="MaxButton" Content="&#xE922;" Click="OnMaximize" ToolTip="{v:T win.maximize}"/>
                 <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnCloseToTray" ToolTip="{v:T win.close}"/>

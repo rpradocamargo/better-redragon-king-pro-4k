@@ -2,6 +2,11 @@
 # Format: key = text. {0}, {1} are filled in by the app. \n is a line break.
 # To translate: copy this file to Lang/<code>.txt and translate the text after " = ".
 
+top.theme.dark = Dark theme
+top.theme.light = Light theme
+top.theme.tip = Switch between light and dark theme
+top.language.tip = App language
+
 nav.overview = Overview
 nav.performance = Performance
 nav.buttons = Buttons

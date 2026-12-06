@@ -58,8 +58,8 @@ Le pilote officiel de Redragon est lourd, lent et ralentit nettement le PC tant 
 - **Avancé :** anti-rebond des clics (0–15 ms), Motion Sync, correction d’angle, ripple control, mode haute performance et délai de mise en veille.
 - **Écritures vérifiées.** Chaque modification est relue depuis la mémoire de la souris, avec un message si elle n’a pas été prise en compte.
 - **Mémorise la dernière valeur de batterie**, pour que l’icône reste utile pendant que la souris dort.
-- **10 langues.** Suit la langue d’affichage de Windows ; choisissez-en une autre dans *Paramètres → Langue*.
-- **Style Fluent de Windows 11, clair et sombre.** Suit le mode de Windows par défaut ; choisissez Clair ou Sombre dans *Paramètres → Thème de l’app*.
+- **10 langues.** Suit la langue d’affichage de Windows ; choisissez-en une autre en haut de la fenêtre ou dans *Paramètres → Langue*.
+- **Style Fluent de Windows 11, clair et sombre.** Suit le mode de Windows par défaut ; l’interrupteur en haut de la fenêtre passe de clair à sombre.
 
 | Performances | Paramètres |
 |---|---|
@@ -67,7 +67,7 @@ Le pilote officiel de Redragon est lourd, lent et ralentit nettement le PC tant 
 
 ## Soutien
 
-Better Redragon est gratuit et open source. S’il vous a été utile, vous pouvez [**faire un don via PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). L’app propose aussi un bouton *Faire un don* dans la barre latérale et le menu de l’icône.
+Better Redragon est gratuit et open source. S’il vous a été utile, vous pouvez [**faire un don via PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). L’app propose aussi un bouton *Faire un don* en haut de la fenêtre et dans le menu de l’icône.
 
 ## Installation
 

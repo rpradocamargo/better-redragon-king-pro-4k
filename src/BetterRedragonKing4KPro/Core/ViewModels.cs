@@ -117,6 +117,7 @@ namespace BetterRedragonKing4KPro.Core
             RefreshCommand = new RelayCommand(p => _svc.RequestPoll(full: true));
             OpenUrlCommand = new RelayCommand(p => { try { System.Diagnostics.Process.Start(p.ToString()); } catch { } });
             NavCommand = new RelayCommand(p => Page = p?.ToString());
+            ToggleThemeCommand = new RelayCommand(p => Theme = ThemeManager.IsDark ? "Light" : "Dark");
         }
 
         // ------------------------------------------------------------------ navigation
@@ -139,6 +140,7 @@ namespace BetterRedragonKing4KPro.Core
         public ICommand RefreshCommand { get; }
         public ICommand OpenUrlCommand { get; }
         public ICommand NavCommand { get; }
+        public ICommand ToggleThemeCommand { get; }
 
         // ------------------------------------------------------------------ status
         public LinkStatus Status => _snap?.Status ?? LinkStatus.Searching;
@@ -396,7 +398,11 @@ namespace BetterRedragonKing4KPro.Core
             }
         }
         /// <summary>Theme switched (by the user or by Windows): re-evaluate the colours computed in code.</summary>
-        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(HeaderHintColor)); Raise(nameof(Theme)); }
+        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(HeaderHintColor)); Raise(nameof(Theme)); Raise(nameof(IsDarkTheme)); Raise(nameof(ThemeLabel)); }
+
+        /// <summary>Top-bar switch: flips between Light and Dark (Settings still offers System).</summary>
+        public bool IsDarkTheme => ThemeManager.IsDark;
+        public string ThemeLabel => Loc.T(ThemeManager.IsDark ? "top.theme.dark" : "top.theme.light");
 
         public string DonateUrl => "https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6";
         public string Version => "v" + typeof(MainViewModel).Assembly.GetName().Version.ToString(3);

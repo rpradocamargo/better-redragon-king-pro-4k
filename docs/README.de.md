@@ -58,8 +58,8 @@ Der offizielle Redragon-Treiber ist schwer, langsam und bremst den PC spürbar a
 - **Erweitert:** Klick-Entprellung (0–15 ms), Motion Sync, Winkelkorrektur, Ripple Control, Hochleistungsmodus und Ruhezustand-Timer.
 - **Geprüftes Schreiben.** Jede Änderung wird aus dem Flash der Maus zurückgelesen und gemeldet, falls sie nicht übernommen wurde.
 - **Merkt sich den letzten Akkustand**, damit das Symbol auch nützlich bleibt, während die Maus schläft.
-- **10 Sprachen.** Folgt der Anzeigesprache von Windows; unter *Einstellungen → Sprache* wählst du eine andere.
-- **Windows-11-Fluent-Design, hell und dunkel.** Folgt standardmäßig dem Windows-Modus; unter *Einstellungen → Design* wählst du Hell oder Dunkel.
+- **10 Sprachen.** Folgt der Anzeigesprache von Windows; eine andere wählst du oben im Fenster oder unter *Einstellungen → Sprache*.
+- **Windows-11-Fluent-Design, hell und dunkel.** Folgt standardmäßig dem Windows-Modus; der Schalter oben im Fenster wechselt zwischen Hell und Dunkel.
 
 | Leistung | Einstellungen |
 |---|---|
@@ -67,7 +67,7 @@ Der offizielle Redragon-Treiber ist schwer, langsam und bremst den PC spürbar a
 
 ## Unterstützen
 
-Better Redragon ist kostenlos und Open Source. Wenn es dir geholfen hat, kannst du [**mit PayPal spenden**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). In der App gibt es dafür auch einen *Spenden*-Knopf in der Seitenleiste und im Menü des Symbols.
+Better Redragon ist kostenlos und Open Source. Wenn es dir geholfen hat, kannst du [**mit PayPal spenden**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). In der App gibt es dafür auch einen *Spenden*-Knopf oben im Fenster und im Menü des Symbols.
 
 ## Installation
 

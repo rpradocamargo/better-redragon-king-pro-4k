@@ -58,8 +58,8 @@ El controlador oficial de Redragon es pesado, lento y ralentiza el PC mientras f
 - **Avanzado:** debounce del clic (0–15 ms), Motion Sync, corrección de ángulo, ripple control, modo de alto rendimiento y temporizador de suspensión.
 - **Escrituras verificadas.** Cada cambio se vuelve a leer de la memoria del ratón y se avisa si no se aplicó.
 - **Recuerda la última lectura de batería**, así la bandeja sigue siendo útil mientras el ratón duerme.
-- **10 idiomas.** Sigue el idioma de pantalla de Windows; elige otro en *Configuración → Idioma*.
-- **Aspecto Fluent de Windows 11, claro y oscuro.** Sigue el modo de Windows por defecto; elige Claro u Oscuro en *Configuración → Tema de la app*.
+- **10 idiomas.** Sigue el idioma de pantalla de Windows; elige otro arriba en la ventana o en *Configuración → Idioma*.
+- **Aspecto Fluent de Windows 11, claro y oscuro.** Sigue el modo de Windows por defecto; el interruptor de la parte superior de la ventana cambia entre claro y oscuro.
 
 | Rendimiento | Configuración |
 |---|---|
@@ -67,7 +67,7 @@ El controlador oficial de Redragon es pesado, lento y ralentiza el PC mientras f
 
 ## Apoyo
 
-Better Redragon es gratis y de código abierto. Si te ha sido útil, puedes [**donar con PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). La app también tiene un botón *Donar* en la barra lateral y en el menú de la bandeja.
+Better Redragon es gratis y de código abierto. Si te ha sido útil, puedes [**donar con PayPal**](https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6). La app también tiene un botón *Donar* en la parte superior de la ventana y en el menú de la bandeja.
 
 ## Instalación
 

@@ -1,5 +1,10 @@
 # Better Redragon King Pro 4K: Español
 
+top.theme.dark = Tema oscuro
+top.theme.light = Tema claro
+top.theme.tip = Cambiar entre tema claro y oscuro
+top.language.tip = Idioma de la app
+
 nav.overview = Resumen
 nav.performance = Rendimiento
 nav.buttons = Botones
