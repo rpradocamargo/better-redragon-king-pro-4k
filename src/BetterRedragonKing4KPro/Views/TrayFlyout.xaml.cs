@@ -1,5 +1,4 @@
 using System;
-using System.ComponentModel;
 using System.Windows;
 using System.Windows.Forms;
 using System.Windows.Media.Animation;
@@ -20,24 +19,8 @@ namespace BetterRedragonKing4KPro.Views
             InitializeComponent();
             _vm = vm;
             DataContext = vm;
-            vm.PropertyChanged += OnVmChanged;
             Deactivated += (s, e) => SafeClose();
             KeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Escape) SafeClose(); };
-            Closed += (s, e) => vm.PropertyChanged -= OnVmChanged;
-            Loaded += (s, e) => UpdateBar();
-            BatteryFill.SizeChanged += (s, e) => { };
-            ((FrameworkElement)BatteryFill.Parent).SizeChanged += (s, e) => UpdateBar();
-        }
-
-        private void OnVmChanged(object s, PropertyChangedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(MainViewModel.BatteryFraction)) UpdateBar();
-        }
-
-        private void UpdateBar()
-        {
-            var host = (FrameworkElement)BatteryFill.Parent;
-            BatteryFill.Width = Math.Max(0, host.ActualWidth * _vm.BatteryFraction);
         }
 
         /// <summary>Places the flyout above the notification area of the screen holding the cursor.</summary>
@@ -74,7 +57,6 @@ namespace BetterRedragonKing4KPro.Views
 
         private void OnOpen(object s, RoutedEventArgs e) { _vm.Page = "overview"; OpenRequested?.Invoke(); }
         private void OnSettings(object s, RoutedEventArgs e) { _vm.Page = "settings"; OpenRequested?.Invoke(); }
-        private void OnClose(object s, RoutedEventArgs e) => SafeClose();
         private void OnQuit(object s, RoutedEventArgs e) => QuitRequested?.Invoke();
     }
 }

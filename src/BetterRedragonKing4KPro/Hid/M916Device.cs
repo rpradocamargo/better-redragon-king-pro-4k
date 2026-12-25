@@ -424,7 +424,7 @@ namespace BetterRedragonKing4KPro.Hid
             while (true)
             {
                 int remaining = ExchangeTimeoutMs - (int)sw.ElapsedMilliseconds;
-                if (remaining <= 0) throw new TimeoutException($"The mouse did not answer command 0x{packet[0]:X2}.");
+                if (remaining <= 0) { Trace.WriteLine($"[M916] no answer to command 0x{packet[0]:X2}"); throw new TimeoutException("The mouse did not answer."); }
                 var buf = _conn.Read(remaining);
                 if (buf == null || buf.Length < 2) continue;
                 if (buf[0] != ReportId) continue;
@@ -437,7 +437,7 @@ namespace BetterRedragonKing4KPro.Hid
 
         private static void AssertAccepted(byte[] r, string op)
         {
-            if (r[1] != 0) throw new InvalidOperationException($"The mouse rejected the {op} (status {r[1]}).");
+            if (r[1] != 0) { Trace.WriteLine($"[M916] {op} rejected, status {r[1]}"); throw new InvalidOperationException("The mouse rejected the change."); }
         }
 
         public void Dispose() => _conn.Dispose();

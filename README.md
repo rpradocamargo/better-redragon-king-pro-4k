@@ -64,7 +64,7 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 - **Verified writes.** Every change is read back from the mouse's flash and reported if it didn't stick.
 - **Remembers the last battery reading**, so the tray stays useful while the mouse sleeps.
 - **10 languages:** English, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어 and 简体中文.
-  It follows your Windows display language; pick another one at the top of the window or in *Settings → Language*.
+  It follows your Windows display language; pick another one at the top of the window.
 - **Windows 11 Fluent look, light and dark.** Follows the Windows app mode by default; the switch at the top of the window flips between light and dark.
 
 | Performance | Buttons |

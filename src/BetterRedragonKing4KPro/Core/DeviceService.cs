@@ -17,7 +17,6 @@ namespace BetterRedragonKing4KPro.Core
         public LinkStatus Status;
         public ConnectionKind? Connection; // known as soon as the receiver/cable answers, even if the mouse sleeps
         public MouseState State;      // last known values (may be stale while asleep)
-        public string Message;
         public DateTime LastSeen;
     }
 
@@ -33,14 +32,13 @@ namespace BetterRedragonKing4KPro.Core
         private M916Device _device;
         private MouseState _state;
         private LinkStatus _status = LinkStatus.Searching;
-        private string _message = "msg.searching";
         private DateTime _lastSeen;
         private bool _needFullRead = true;
         private volatile bool _fastPolling;
         private int _pollPending;
 
         public event Action<Snapshot> Changed;
-        public Snapshot Current { get; private set; } = new Snapshot { Status = LinkStatus.Searching, Message = "msg.searching" };
+        public Snapshot Current { get; private set; } = new Snapshot { Status = LinkStatus.Searching };
         public int BackgroundIntervalSeconds { get; set; } = 60;
 
         public DeviceService()
@@ -92,7 +90,7 @@ namespace BetterRedragonKing4KPro.Core
                     if (_device == null) { tcs.SetResult("msg.notconnected"); return; }
                     op(_device);
                     if (_state != null) { _state = Clone(_state); onSuccess?.Invoke(_state); }
-                    _status = LinkStatus.Online; _lastSeen = DateTime.Now; _message = null;
+                    _status = LinkStatus.Online; _lastSeen = DateTime.Now;
                     Publish();
                     tcs.SetResult(null);
                 }
@@ -133,7 +131,7 @@ namespace BetterRedragonKing4KPro.Core
                         _state = Clone(_state);
                         _state.BatteryPercent = pct ?? _state.BatteryPercent;
                         _state.Charging = chg;
-                        _status = LinkStatus.Online; _lastSeen = DateTime.Now; _message = null;
+                        _status = LinkStatus.Online; _lastSeen = DateTime.Now;
                         Publish();
                     }
                 }
@@ -149,7 +147,7 @@ namespace BetterRedragonKing4KPro.Core
             {
                 _state = _device.ReadState();
                 _needFullRead = false;
-                _status = LinkStatus.Online; _lastSeen = DateTime.Now; _message = null;
+                _status = LinkStatus.Online; _lastSeen = DateTime.Now;
                 Publish();
             }
             catch (Exception ex) { HandleError(ex); }
@@ -157,10 +155,10 @@ namespace BetterRedragonKing4KPro.Core
 
         private void Connect()
         {
-            _device = M916Device.OpenFirst(out string err);
+            _device = M916Device.OpenFirst(out _);
             if (_device == null)
             {
-                _status = LinkStatus.Disconnected; _message = err;
+                _status = LinkStatus.Disconnected;
                 Publish();
                 return;
             }
@@ -172,17 +170,16 @@ namespace BetterRedragonKing4KPro.Core
             if (ex is MouseOfflineException)
             {
                 // Receiver is there but the mouse sleeps: keep the handle, show last known values.
-                _status = LinkStatus.Asleep; _message = ex.Message; _needFullRead = true;
+                _status = LinkStatus.Asleep; _needFullRead = true;
             }
             else if (ex is InvalidOperationException || ex is ArgumentException)
             {
                 // The mouse answered but refused/kept a value: the link itself is fine.
-                _message = ex.Message;
             }
             else
             {
                 DropDevice();
-                _status = LinkStatus.Disconnected; _message = ex.Message;
+                _status = LinkStatus.Disconnected;
             }
             Publish();
         }
@@ -215,7 +212,7 @@ namespace BetterRedragonKing4KPro.Core
         {
             var snap = new Snapshot
             {
-                Status = _status, State = _state, Message = _message, LastSeen = _lastSeen,
+                Status = _status, State = _state, LastSeen = _lastSeen,
                 Connection = _device?.Connection ?? (_status == LinkStatus.Disconnected ? (ConnectionKind?)null : _state?.Connection),
             };
             Current = snap;

@@ -3,7 +3,6 @@
     <!-- Fluent (Windows 11) light palette, brand accent = Redragon green (darkened for contrast) -->
     <SolidColorBrush x:Key="Bg" Color="#F3F3F3"/>
     <SolidColorBrush x:Key="Card" Color="#B3FFFFFF"/>
-    <SolidColorBrush x:Key="CardStroke" Color="#14000000"/>
     <SolidColorBrush x:Key="Inset" Color="#80F6F6F6"/>
     <SolidColorBrush x:Key="Popup" Color="#F9F9F9"/>
     <SolidColorBrush x:Key="PopupStroke" Color="#E0E0E0"/>
@@ -37,18 +36,10 @@
     <SolidColorBrush x:Key="AccentHover" Color="#1A8A4C"/>
     <SolidColorBrush x:Key="AccentPressed" Color="#2E9A5C"/>
     <SolidColorBrush x:Key="AccentText" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="AccentSoft" Color="#220F7B3F"/>
     <SolidColorBrush x:Key="AccentFaint" Color="#0F0F7B3F"/>
 
     <SolidColorBrush x:Key="Danger" Color="#C42B1C"/>
-    <SolidColorBrush x:Key="WarningStroke" Color="#669D5D00"/>
     <SolidColorBrush x:Key="CloseHover" Color="#C42B1C"/>
     <SolidColorBrush x:Key="Heart" Color="#D13438"/>
 
-    <RadialGradientBrush x:Key="HeroGlow">
-        <GradientStop Color="#1A0F7B3F" Offset="0"/>
-        <GradientStop Color="#000F7B3F" Offset="1"/>
-    </RadialGradientBrush>
-    <Color x:Key="ShadowColor">#000000</Color>
-    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="ShadowOpacity">0.22</sys:Double>
 </ResourceDictionary>

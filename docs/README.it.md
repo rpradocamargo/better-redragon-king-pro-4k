@@ -58,7 +58,7 @@ Il driver ufficiale Redragon è pesante, lento e rallenta il PC finché è in es
 - **Avanzate:** debounce del clic (0–15 ms), Motion Sync, correzione angolo, ripple control, modalità alte prestazioni e timer di sospensione.
 - **Scritture verificate.** Ogni modifica viene riletta dalla memoria del mouse e segnalata se non è stata applicata.
 - **Ricorda l’ultima lettura della batteria**, così l’icona resta utile mentre il mouse dorme.
-- **10 lingue.** Segue la lingua di visualizzazione di Windows; scegline un’altra in alto nella finestra o in *Impostazioni → Lingua*.
+- **10 lingue.** Segue la lingua di visualizzazione di Windows; scegline un’altra in alto nella finestra.
 - **Aspetto Fluent di Windows 11, chiaro e scuro.** Segue la modalità di Windows; l’interruttore in alto nella finestra passa da chiaro a scuro.
 
 | Prestazioni | Impostazioni |
