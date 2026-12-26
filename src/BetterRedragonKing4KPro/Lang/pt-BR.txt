@@ -34,7 +34,6 @@ ov.sleep.tip = Alterar o tempo de suspensão
 perf.stages = Estágios de DPI
 perf.stages.hint = O botão de DPI alterna entre os estágios ativos. Escolha um para editar.
 perf.stage = Estágio {0}
-perf.active = Ativo
 perf.makeactive = Ativar
 perf.activestage = Estágio ativo
 perf.range = 50 – 26.000 em passos de 50

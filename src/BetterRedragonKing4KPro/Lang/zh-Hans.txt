@@ -34,7 +34,6 @@ ov.sleep.tip = 修改休眠时间
 perf.stages = DPI 档位
 perf.stages.hint = DPI 键会在已启用的档位间循环切换。选择一个档位进行编辑。
 perf.stage = 第 {0} 档
-perf.active = 当前
 perf.makeactive = 设为当前
 perf.activestage = 当前档位
 perf.range = 50 – 26,000，步进 50

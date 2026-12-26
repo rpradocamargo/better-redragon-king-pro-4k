@@ -36,7 +36,6 @@ ov.sleep.tip = Change the sleep timer
 perf.stages = DPI stages
 perf.stages.hint = The DPI button cycles through the enabled stages. Pick one to edit it.
 perf.stage = Stage {0}
-perf.active = Active
 perf.makeactive = Make active
 perf.activestage = Active stage
 perf.range = 50 – 26,000 in steps of 50

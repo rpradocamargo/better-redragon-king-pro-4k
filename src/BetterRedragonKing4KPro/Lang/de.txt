@@ -34,7 +34,6 @@ ov.sleep.tip = Ruhezustand-Timer ändern
 perf.stages = DPI-Stufen
 perf.stages.hint = Die DPI-Taste wechselt durch die aktiven Stufen. Wähle eine Stufe zum Bearbeiten.
 perf.stage = Stufe {0}
-perf.active = Aktiv
 perf.makeactive = Aktivieren
 perf.activestage = Aktive Stufe
 perf.range = 50 – 26.000 in 50er-Schritten

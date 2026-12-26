@@ -34,7 +34,6 @@ ov.sleep.tip = Modifier le délai de mise en veille
 perf.stages = Paliers DPI
 perf.stages.hint = Le bouton DPI fait défiler les paliers actifs. Choisissez-en un pour le modifier.
 perf.stage = Palier {0}
-perf.active = Actif
 perf.makeactive = Activer
 perf.activestage = Palier actif
 perf.range = 50 – 26 000 par pas de 50

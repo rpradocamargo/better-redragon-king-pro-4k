@@ -204,6 +204,7 @@ namespace BetterRedragonKing4KPro
 
         private void OnSnapshot(Snapshot snap)
         {
+            if (_quitting) return; // queued before Quit() disposed the tray icon
             // Persist the last battery reading so the tray has something useful while the mouse sleeps / after reboot.
             var live = snap?.Status == LinkStatus.Online ? snap.State?.BatteryPercent : null;
             if (live.HasValue && (live.Value != _settings.LastBattery || DateTime.Now.Ticks - _settings.LastBatteryTicks > TimeSpan.TicksPerMinute * 10))

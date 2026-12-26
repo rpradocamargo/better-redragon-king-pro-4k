@@ -34,7 +34,6 @@ ov.sleep.tip = Cambiar el temporizador de suspensión
 perf.stages = Niveles de DPI
 perf.stages.hint = El botón de DPI recorre los niveles activos. Elige uno para editarlo.
 perf.stage = Nivel {0}
-perf.active = Activo
 perf.makeactive = Activar
 perf.activestage = Nivel activo
 perf.range = 50 – 26.000 en pasos de 50

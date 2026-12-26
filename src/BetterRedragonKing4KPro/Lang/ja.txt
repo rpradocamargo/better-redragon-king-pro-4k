@@ -34,7 +34,6 @@ ov.sleep.tip = スリープタイマーを変更
 perf.stages = DPI ステージ
 perf.stages.hint = DPI ボタンで有効なステージを順に切り替えます。編集するステージを選んでください。
 perf.stage = ステージ {0}
-perf.active = 使用中
 perf.makeactive = 使用する
 perf.activestage = 使用中のステージ
 perf.range = 50 – 26,000（50 刻み）

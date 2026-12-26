@@ -34,7 +34,6 @@ ov.sleep.tip = Изменить таймер сна
 perf.stages = Уровни DPI
 perf.stages.hint = Кнопка DPI переключает включённые уровни. Выберите уровень, чтобы изменить его.
 perf.stage = Уровень {0}
-perf.active = Активен
 perf.makeactive = Сделать активным
 perf.activestage = Активный уровень
 perf.range = 50 – 26 000 с шагом 50
