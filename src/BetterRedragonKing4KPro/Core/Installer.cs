@@ -61,10 +61,15 @@ namespace BetterRedragonKing4KPro.Core
             try { AppSettings.StartWithWindows = false; } catch { }
             try { File.Delete(ShortcutPath); } catch { }
             try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false); } catch { }
-            // The exe can't delete itself while running: let cmd do it once we exit.
+        }
+
+        /// <summary>The exe can't delete itself while running: let cmd do it. Call this last, right before exiting.</summary>
+        public static void DeleteFilesAfterExit()
+        {
             try
             {
-                Process.Start(new ProcessStartInfo("cmd.exe", $"/c timeout /t 2 /nobreak >nul & rmdir /s /q \"{InstallDir}\"")
+                // Up to five tries, two seconds apart, in case we take a moment to exit.
+                Process.Start(new ProcessStartInfo("cmd.exe", $"/c for /l %i in (1,1,5) do @if exist \"{InstallDir}\" (timeout /t 2 /nobreak >nul & rmdir /s /q \"{InstallDir}\")")
                 { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });
             }
             catch { }

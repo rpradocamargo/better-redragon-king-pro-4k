@@ -65,6 +65,7 @@ namespace BetterRedragonKing4KPro
                 Installer.Uninstall();
                 System.Windows.MessageBox.Show(Loc.T("note.removed"), Installer.AppName,
                     MessageBoxButton.OK, MessageBoxImage.Information);
+                Installer.DeleteFilesAfterExit(); // after the message: the exe is locked while it is open
                 Shutdown();
                 return;
             }
