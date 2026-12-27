@@ -1,7 +1,5 @@
 # Better Redragon King Pro 4K: 日本語
 
-top.theme.dark = ダークテーマ
-top.theme.light = ライトテーマ
 top.theme.tip = ライトとダークを切り替え
 top.language.tip = アプリの言語
 

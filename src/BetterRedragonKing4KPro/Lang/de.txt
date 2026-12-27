@@ -1,7 +1,5 @@
 # Better Redragon King Pro 4K: Deutsch
 
-top.theme.dark = Dunkles Design
-top.theme.light = Helles Design
 top.theme.tip = Zwischen hellem und dunklem Design wechseln
 top.language.tip = Sprache der App
 

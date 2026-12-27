@@ -141,6 +141,8 @@ namespace BetterRedragonKing4KPro
 
             int sc = Array.FindIndex(e.Args, a => a.Equals("--shot-scale", StringComparison.OrdinalIgnoreCase));
             if (sc >= 0 && sc + 1 < e.Args.Length && double.TryParse(e.Args[sc + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k) && k > 0) _shotScale = k;
+            int sz = Array.FindIndex(e.Args, a => a.Equals("--shot-size", StringComparison.OrdinalIgnoreCase)); // e.g. 1000,700
+            if (sz >= 0 && sz + 1 < e.Args.Length) try { _shotSize = System.Windows.Size.Parse(e.Args[sz + 1]); } catch (Exception) { }
             int shot = Array.FindIndex(e.Args, a => a.Equals("--screenshot", StringComparison.OrdinalIgnoreCase));
             if (shot >= 0 && shot + 1 < e.Args.Length) { CaptureScreenshots(e.Args[shot + 1]); return; }
 
@@ -169,6 +171,7 @@ namespace BetterRedragonKing4KPro
             System.IO.Directory.CreateDirectory(dir);
             Views.MainWindow.PageAnimations = false;
             ShowMainWindow();
+            if (_shotSize.HasValue) { _window.Width = _shotSize.Value.Width; _window.Height = _shotSize.Value.Height; }
             var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
             timer.Tick += (s, e) =>
             {
@@ -194,6 +197,7 @@ namespace BetterRedragonKing4KPro
         }
 
         private double _shotScale = 1; // --shot-scale 2 renders Store-size (2x) screenshots
+        private System.Windows.Size? _shotSize;
 
         private void Render(System.Windows.FrameworkElement el, string path)
         {

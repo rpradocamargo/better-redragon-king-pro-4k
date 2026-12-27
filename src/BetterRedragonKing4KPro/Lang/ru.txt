@@ -1,7 +1,5 @@
 # Better Redragon King Pro 4K: Русский
 
-top.theme.dark = Тёмная тема
-top.theme.light = Светлая тема
 top.theme.tip = Переключить светлую и тёмную тему
 top.language.tip = Язык приложения
 

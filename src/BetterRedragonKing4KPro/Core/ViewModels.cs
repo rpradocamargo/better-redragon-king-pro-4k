@@ -123,7 +123,7 @@ namespace BetterRedragonKing4KPro.Core
         public string Page
         {
             get => _page;
-            set { if (Set(ref _page, value)) { Raise(nameof(IsOverview)); Raise(nameof(IsPerformance)); Raise(nameof(IsButtons)); Raise(nameof(IsAdvanced)); Raise(nameof(IsSettings)); Raise(nameof(PageTitle)); Raise(nameof(ShowRefresh)); } }
+            set { if (Set(ref _page, value)) { Raise(nameof(IsOverview)); Raise(nameof(IsPerformance)); Raise(nameof(IsButtons)); Raise(nameof(IsAdvanced)); Raise(nameof(IsSettings)); Raise(nameof(PageTitle)); } }
         }
         public bool IsOverview { get => _page == "overview"; set { if (value) Page = "overview"; } }
         public bool IsPerformance { get => _page == "performance"; set { if (value) Page = "performance"; } }
@@ -131,7 +131,6 @@ namespace BetterRedragonKing4KPro.Core
         public bool IsAdvanced { get => _page == "advanced"; set { if (value) Page = "advanced"; } }
         public bool IsSettings { get => _page == "settings"; set { if (value) Page = "settings"; } }
         /// <summary>Settings are the app's own, so there is nothing to read from the mouse there.</summary>
-        public bool ShowRefresh => !IsSettings;
         public string PageTitle => Loc.T("nav." + _page);
 
         public ICommand SetActiveStageCommand { get; }
@@ -401,11 +400,10 @@ namespace BetterRedragonKing4KPro.Core
             }
         }
         /// <summary>Theme switched (by the user or by Windows): re-evaluate the colours computed in code.</summary>
-        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(HeaderHintColor)); Raise(nameof(Theme)); Raise(nameof(IsDarkTheme)); Raise(nameof(ThemeLabel)); }
+        public void OnThemeChanged() { Raise(nameof(StatusColor)); Raise(nameof(BatteryColor)); Raise(nameof(Theme)); Raise(nameof(IsDarkTheme)); }
 
         /// <summary>Top-bar switch: flips between Light and Dark (Settings still offers System).</summary>
         public bool IsDarkTheme => ThemeManager.IsDark;
-        public string ThemeLabel => Loc.T(ThemeManager.IsDark ? "top.theme.dark" : "top.theme.light");
 
         public string DonateUrl => "https://www.paypal.com/donate/?hosted_button_id=7V8NP5HAPYMB6";
         public string Version => "v" + typeof(MainViewModel).Assembly.GetName().Version.ToString(3);
@@ -460,13 +458,12 @@ namespace BetterRedragonKing4KPro.Core
 
         private void RaiseHeader() { Raise(nameof(IsSaving)); Raise(nameof(HeaderHint)); Raise(nameof(ShowHeaderHint)); }
 
-        /// <summary>One calm line in the page header: what's happening right now, only when it matters.</summary>
+        /// <summary>One calm line beside the battery level: what's happening right now, only when it matters.</summary>
         public string HeaderHint =>
             IsSaving ? Loc.T("hint.saving") :
             Status == LinkStatus.Asleep ? Loc.T("hint.asleep") :
             Status == LinkStatus.Disconnected ? Loc.T("hint.disconnected") :
             Status == LinkStatus.Searching ? Loc.T("hint.searching") : null;
         public bool ShowHeaderHint => HeaderHint != null;
-        public string HeaderHintColor => IsSaving ? (ThemeManager.IsDark ? "#9DFFFFFF" : "#8A000000") : StatusColor;
     }
 }

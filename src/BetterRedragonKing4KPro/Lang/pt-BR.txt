@@ -1,7 +1,5 @@
 # Better Redragon King Pro 4K: Português (Brasil)
 
-top.theme.dark = Tema escuro
-top.theme.light = Tema claro
 top.theme.tip = Alternar entre tema claro e escuro
 top.language.tip = Idioma do app
 

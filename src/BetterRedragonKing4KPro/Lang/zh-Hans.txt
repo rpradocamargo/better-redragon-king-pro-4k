@@ -1,7 +1,5 @@
 # Better Redragon King Pro 4K: 简体中文
 
-top.theme.dark = 深色主题
-top.theme.light = 浅色主题
 top.theme.tip = 切换浅色和深色主题
 top.language.tip = 应用语言
 

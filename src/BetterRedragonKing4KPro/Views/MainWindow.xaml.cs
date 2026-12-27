@@ -76,6 +76,25 @@ namespace BetterRedragonKing4KPro.Views
         private void OnMaximize(object s, RoutedEventArgs e) => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
         private void OnCloseToTray(object s, RoutedEventArgs e) => Close(); // App keeps running in the tray
 
+        /// <summary>One turn of the icon confirms the click; the values themselves arrive a moment later.</summary>
+        private void OnRefresh(object s, RoutedEventArgs e)
+        {
+            if (!SystemParameters.ClientAreaAnimation || !(FindChild<System.Windows.Controls.TextBlock>((DependencyObject)s) is System.Windows.Controls.TextBlock icon)) return;
+            var r = new RotateTransform(); // a transform from the template would be frozen
+            icon.RenderTransform = r;
+            r.BeginAnimation(RotateTransform.AngleProperty, new DoubleAnimation(0, 360, TimeSpan.FromMilliseconds(600)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
+        }
+
+        private static T FindChild<T>(DependencyObject o) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++)
+            {
+                var c = VisualTreeHelper.GetChild(o, i);
+                if ((c as T ?? FindChild<T>(c)) is T hit) return hit;
+            }
+            return null;
+        }
+
         private void OnStateChanged()
         {
             // A maximized WindowChrome window overhangs the screen by the resize border.
