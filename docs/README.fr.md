@@ -45,7 +45,7 @@ Le pilote officiel de Redragon est lourd, lent et ralentit nettement le PC tant 
 | Services en arrière-plan | oui | **aucun**, un seul processus dans la zone de notification |
 | Droits admin | oui | **non** |
 | CPU au repos | notable | ~0 % (une lecture HID par minute) |
-| Télémétrie / réseau | ? | **aucune, aucun code réseau** |
+| Télémétrie / réseau | ? | **aucune télémétrie** ; la version GitHub cherche seulement les mises à jour sur github.com (désactivable) |
 
 ## Fonctions
 
@@ -79,7 +79,7 @@ Better Redragon est gratuit et open source. S’il vous a été utile, vous pouv
 2. Lancez-le. Au premier lancement, il s’installe **pour votre compte uniquement** dans `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`, ajoute un raccourci au menu Démarrer et une entrée dans *Applications installées*, et active *Lancer avec Windows*.
 3. Désinstallez le logiciel Redragon (ou retirez-le au moins du démarrage) pour éviter que deux apps parlent à la souris en même temps.
 
-**Mettre à jour :** téléchargez le nouvel exe et lancez-le. Il remplace la copie installée et redémarre.
+**Mettre à jour :** c’est automatique. Une fois par jour, l’app cherche une nouvelle version sur GitHub, vérifie son SHA-256 et l’installe quand la fenêtre est fermée. Pour désactiver : *Paramètres → Mettre à jour automatiquement*. Avec la version 1.5.2 ou antérieure, téléchargez et lancez le nouvel exe une fois.
 **Désinstaller :** *Paramètres → Applications → Applications installées → Better Redragon King Pro 4K → Désinstaller*. La souris conserve tous ses réglages.
 
 > Windows SmartScreen peut afficher un avertissement au premier lancement de l’exe non signé (« Informations complémentaires → Exécuter quand même »).

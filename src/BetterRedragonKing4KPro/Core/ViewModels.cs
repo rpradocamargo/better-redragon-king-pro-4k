@@ -351,6 +351,8 @@ namespace BetterRedragonKing4KPro.Core
             get { try { return AppSettings.StartWithWindows; } catch { return false; } }
             set { try { AppSettings.StartWithWindows = value; } catch (Exception ex) { Toast?.Invoke(ex.Message, true); } Raise(); }
         }
+        public bool AutoUpdate { get => _settings.AutoUpdate; set { _settings.AutoUpdate = value; _settings.Save(); Raise(); } }
+        public bool CanAutoUpdate => Updater.Supported;
         public bool LowBatteryAlert { get => _settings.LowBatteryAlert; set { _settings.LowBatteryAlert = value; _settings.Save(); Raise(); } }
         public int LowBatteryThreshold { get => _settings.LowBatteryThreshold; set { _settings.LowBatteryThreshold = value; _settings.Save(); Raise(); } }
         public bool ChargedAlert { get => _settings.ChargedAlert; set { _settings.ChargedAlert = value; _settings.Save(); Raise(); } }

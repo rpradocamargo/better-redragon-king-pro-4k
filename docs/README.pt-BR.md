@@ -45,7 +45,7 @@ O driver oficial da Redragon é pesado, lento e deixa o PC visivelmente mais len
 | Serviços em segundo plano | sim | **nenhum**, um único processo na bandeja |
 | Permissão de administrador | sim | **não** |
 | CPU ocioso | perceptível | ~0% (uma leitura HID por minuto) |
-| Telemetria / rede | ? | **nenhuma, não tem código de rede** |
+| Telemetria / rede | ? | **sem telemetria**; a versão do GitHub só procura atualizações no github.com (dá para desligar) |
 
 ## Recursos
 
@@ -79,7 +79,7 @@ O Better Redragon é gratuito e de código aberto. Se ele te ajudou, você pode 
 2. Execute. Na primeira vez ele se instala **só para o seu usuário** em `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`, cria um atalho no menu Iniciar e uma entrada em *Aplicativos instalados*, e liga *Iniciar com o Windows*.
 3. Desinstale o software da Redragon (ou pelo menos tire ele da inicialização), para que dois apps não falem com o mouse ao mesmo tempo.
 
-**Atualizar:** baixe o exe novo e execute. Ele substitui a cópia instalada e reinicia.
+**Atualizar:** é automático. Uma vez por dia o app procura uma versão nova no GitHub, confere o SHA-256 e instala quando a janela está fechada. Para desligar: *Configurações → Atualizar automaticamente*. Na versão 1.5.2 ou anterior, baixe e execute o exe novo uma vez.
 **Desinstalar:** *Configurações → Aplicativos → Aplicativos instalados → Better Redragon King Pro 4K → Desinstalar*. O mouse mantém todas as configurações.
 
 > Na primeira vez o Windows SmartScreen pode avisar porque o exe não é assinado ("Mais informações → Executar assim mesmo").

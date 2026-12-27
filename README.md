@@ -46,7 +46,7 @@ setting in its **own onboard memory**, so a driver only has to talk to it now an
 | Background services | yes | **none**, one tray process |
 | Admin rights | yes | **no** |
 | Idle CPU | noticeable | ~0% (one HID read per minute) |
-| Telemetry / network | ? | **none, no network code at all** |
+| Telemetry / network | ? | **no telemetry**; the GitHub version only checks github.com for updates (can be turned off) |
 
 ## Features
 
@@ -92,7 +92,8 @@ The Store version is signed by Microsoft, so Smart App Control and SmartScreen d
    adds a Start-menu shortcut and an *Apps & features* entry, and turns on *Start with Windows*.
 3. Uninstall the Redragon software (or at least stop it from starting with Windows), so two apps don't talk to the mouse at once.
 
-**Updating:** download the new exe and run it. It replaces the installed copy and restarts.
+**Updating:** automatic. Once a day the app looks for a new version on GitHub, checks its SHA-256 and installs it while the window is closed.
+Turn it off in *Settings → Update automatically*. On version 1.5.2 or older, download and run the new exe once.
 **Uninstalling:** *Settings → Apps → Installed apps → Better Redragon King Pro 4K → Uninstall*. The mouse keeps all its settings.
 
 > Windows SmartScreen may warn about the unsigned exe the first time ("More info → Run anyway").
@@ -142,6 +143,7 @@ src/BetterRedragonKing4KPro/
   Core/DeviceService.cs  single worker thread, hot-plug, sleep detection, background polling
   Core/TrayIcon.cs       live battery icon, tray menu, WM_DEVICECHANGE watcher
   Core/Installer.cs      per-user install / update / uninstall
+  Core/Updater.cs        self-update from GitHub releases (GitHub version only)
   Core/Loc.cs            UI languages (Lang/*.txt, embedded in the exe)
   Views/                 WPF main window + tray flyout
 ```

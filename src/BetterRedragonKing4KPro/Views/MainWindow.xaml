@@ -371,6 +371,10 @@
                                 <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{v:T set.startup}">
                                     <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding StartWithWindows}"/>
                                 </HeaderedContentControl>
+                                <HeaderedContentControl Style="{StaticResource SettingRow}" Header="{v:T set.autoupdate}"
+                                                        Visibility="{Binding CanAutoUpdate, Converter={StaticResource BoolVis}}">
+                                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AutoUpdate}"/>
+                                </HeaderedContentControl>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource CardBorder}" Padding="0,4" Margin="0,12,0,0">

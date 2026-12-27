@@ -18,6 +18,7 @@ namespace BetterRedragonKing4KPro.Core
         public bool ChargedAlert { get; set; } = true;
         public bool TrayShowsPercent { get; set; } = false;
         public int BackgroundIntervalSeconds { get; set; } = 60;
+        public bool AutoUpdate { get; set; } = true; // GitHub build only, see Updater
         public bool FirstRunDone { get; set; }
         public bool TrayHintShown { get; set; }
         public int LastBattery { get; set; } = -1;
@@ -42,6 +43,7 @@ namespace BetterRedragonKing4KPro.Core
                 s.ChargedAlert = Bool(d, nameof(ChargedAlert), s.ChargedAlert);
                 s.TrayShowsPercent = Bool(d, nameof(TrayShowsPercent), s.TrayShowsPercent);
                 s.BackgroundIntervalSeconds = Int(d, nameof(BackgroundIntervalSeconds), s.BackgroundIntervalSeconds);
+                s.AutoUpdate = Bool(d, nameof(AutoUpdate), s.AutoUpdate);
                 s.FirstRunDone = Bool(d, nameof(FirstRunDone), s.FirstRunDone);
                 s.TrayHintShown = Bool(d, nameof(TrayHintShown), s.TrayHintShown);
                 s.LastBattery = Int(d, nameof(LastBattery), s.LastBattery);
@@ -65,6 +67,7 @@ namespace BetterRedragonKing4KPro.Core
                     $"{nameof(ChargedAlert)}={ChargedAlert}",
                     $"{nameof(TrayShowsPercent)}={TrayShowsPercent}",
                     $"{nameof(BackgroundIntervalSeconds)}={BackgroundIntervalSeconds}",
+                    $"{nameof(AutoUpdate)}={AutoUpdate}",
                     $"{nameof(FirstRunDone)}={FirstRunDone}",
                     $"{nameof(TrayHintShown)}={TrayHintShown}",
                     $"{nameof(LastBattery)}={LastBattery}",

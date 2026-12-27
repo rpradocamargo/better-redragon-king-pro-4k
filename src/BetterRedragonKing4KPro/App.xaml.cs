@@ -78,7 +78,7 @@ namespace BetterRedragonKing4KPro
                     if (fresh || AppSettings.AutostartRegistered) AppSettings.SetStartWithWindows(true, exe);
                     _mutex.ReleaseMutex();
                     _mutex.Dispose(); _mutex = null;
-                    System.Diagnostics.Process.Start(exe, startInTray ? "--tray" : "--welcome");
+                    System.Diagnostics.Process.Start(exe, Has("updated") ? "--tray --updated" : startInTray ? "--tray" : "--welcome");
                     Shutdown();
                     return;
                 }
@@ -135,10 +135,22 @@ namespace BetterRedragonKing4KPro
             if (Has("welcome"))
                 _tray.ShowNotification(Loc.T("note.ready.title"), Loc.T("note.ready.text"));
 
+            if (Has("updated"))
+                _tray.ShowNotification(Loc.F("note.updated.title", _vm.Version), Loc.T("note.updated.text"));
+
             int sc = Array.FindIndex(e.Args, a => a.Equals("--shot-scale", StringComparison.OrdinalIgnoreCase));
             if (sc >= 0 && sc + 1 < e.Args.Length && double.TryParse(e.Args[sc + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var k) && k > 0) _shotScale = k;
             int shot = Array.FindIndex(e.Args, a => a.Equals("--screenshot", StringComparison.OrdinalIgnoreCase));
             if (shot >= 0 && shot + 1 < e.Args.Length) { CaptureScreenshots(e.Args[shot + 1]); return; }
+
+            if (Updater.Supported)
+            {
+                Updater.CleanUp();
+                var updater = new Updater();
+                var u = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+                u.Tick += (s, a) => updater.Tick(_settings.AutoUpdate, () => _settings.AutoUpdate && !_quitting && _window == null && _flyout == null);
+                u.Start();
+            }
 
             if (!startInTray) ShowMainWindow();
             else

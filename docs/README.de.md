@@ -45,7 +45,7 @@ Der offizielle Redragon-Treiber ist schwer, langsam und bremst den PC spürbar a
 | Hintergrunddienste | ja | **keine**, ein Prozess im Infobereich |
 | Adminrechte | ja | **nein** |
 | CPU im Leerlauf | spürbar | ca. 0 % (ein HID-Lesevorgang pro Minute) |
-| Telemetrie / Netzwerk | ? | **keine, überhaupt kein Netzwerkcode** |
+| Telemetrie / Netzwerk | ? | **keine Telemetrie**; die GitHub-Version sucht nur auf github.com nach Updates (abschaltbar) |
 
 ## Funktionen
 
@@ -79,7 +79,7 @@ Better Redragon ist kostenlos und Open Source. Wenn es dir geholfen hat, kannst 
 2. Ausführen. Beim ersten Start installiert sie sich **nur für dein Konto** nach `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`, legt eine Verknüpfung im Startmenü und einen Eintrag unter *Apps & Features* an und aktiviert *Mit Windows starten*.
 3. Die Redragon-Software deinstallieren (oder zumindest ihren Autostart abschalten), damit nicht zwei Apps gleichzeitig mit der Maus sprechen.
 
-**Aktualisieren:** die neue exe herunterladen und ausführen. Sie ersetzt die installierte Kopie und startet neu.
+**Aktualisieren:** passiert automatisch. Einmal am Tag sucht die App auf GitHub nach einer neuen Version, prüft deren SHA-256 und installiert sie, sobald das Fenster geschlossen ist. Abschalten lässt sich das unter *Einstellungen → Automatisch aktualisieren*. Version 1.5.2 und älter: die neue exe einmal selbst herunterladen und ausführen.
 **Deinstallieren:** *Einstellungen → Apps → Installierte Apps → Better Redragon King Pro 4K → Deinstallieren*. Die Maus behält alle Einstellungen.
 
 > Windows SmartScreen kann beim ersten Start der unsignierten exe warnen („Weitere Informationen → Trotzdem ausführen“).

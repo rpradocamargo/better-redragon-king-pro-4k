@@ -45,7 +45,7 @@ El controlador oficial de Redragon es pesado, lento y ralentiza el PC mientras f
 | Servicios en segundo plano | sí | **ninguno**, un solo proceso en la bandeja |
 | Permisos de administrador | sí | **no** |
 | CPU en reposo | notable | ~0 % (una lectura HID por minuto) |
-| Telemetría / red | ? | **ninguna, no tiene código de red** |
+| Telemetría / red | ? | **sin telemetría**; la versión de GitHub solo busca actualizaciones en github.com (se puede desactivar) |
 
 ## Funciones
 
@@ -79,7 +79,7 @@ Better Redragon es gratis y de código abierto. Si te ha sido útil, puedes [**d
 2. Ejecútalo. La primera vez se instala **solo para tu usuario** en `%LOCALAPPDATA%\Programs\BetterRedragonKing4KPro`, añade un acceso directo al menú Inicio y una entrada en *Aplicaciones instaladas*, y activa *Iniciar con Windows*.
 3. Desinstala el software de Redragon (o al menos quítalo del inicio de Windows) para que no haya dos apps hablando con el ratón a la vez.
 
-**Actualizar:** descarga el nuevo exe y ejecútalo. Sustituye la copia instalada y se reinicia.
+**Actualizar:** es automático. Una vez al día la app busca una versión nueva en GitHub, comprueba su SHA-256 y la instala cuando la ventana está cerrada. Se desactiva en *Configuración → Actualizar automáticamente*. Con la versión 1.5.2 o anterior, descarga y ejecuta el exe nuevo una vez.
 **Desinstalar:** *Configuración → Aplicaciones → Aplicaciones instaladas → Better Redragon King Pro 4K → Desinstalar*. El ratón conserva todos sus ajustes.
 
 > Windows SmartScreen puede avisar la primera vez porque el exe no está firmado («Más información → Ejecutar de todas formas»).
