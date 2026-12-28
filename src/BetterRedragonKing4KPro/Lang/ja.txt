@@ -103,6 +103,7 @@ hint.saving = マウスに保存中…
 hint.asleep = マウスはスリープ中です。動かすと復帰します
 hint.disconnected = ケーブルか 2.4 GHz レシーバーを接続してください
 hint.searching = マウスを探しています…
+hint.low = バッテリー残量が少なくなっています。ケーブルを接続して充電してください
 msg.offline = マウスがスリープ中か、電波が届きません。動かすかボタンを押してください。
 msg.notconnected = マウスが接続されていません。
 

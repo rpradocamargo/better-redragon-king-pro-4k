@@ -103,6 +103,7 @@ hint.saving = Salvando no mouse…
 hint.asleep = O mouse está dormindo. Mova-o para acordar
 hint.disconnected = Conecte o cabo ou o receptor 2,4 GHz
 hint.searching = Procurando seu mouse…
+hint.low = Bateria fraca. Conecte o cabo para carregar
 msg.offline = O mouse está dormindo ou fora de alcance. Mova-o ou clique em um botão.
 msg.notconnected = O mouse não está conectado.
 

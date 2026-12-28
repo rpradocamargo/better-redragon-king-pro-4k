@@ -103,6 +103,7 @@ hint.saving = 마우스에 저장하는 중…
 hint.asleep = 마우스가 절전 중입니다. 움직여서 깨우세요
 hint.disconnected = 케이블이나 2.4 GHz 리시버를 연결하세요
 hint.searching = 마우스를 찾는 중…
+hint.low = 배터리가 부족합니다. 케이블을 연결해 충전하세요
 msg.offline = 마우스가 절전 중이거나 범위를 벗어났습니다. 움직이거나 버튼을 누르세요.
 msg.notconnected = 마우스가 연결되어 있지 않습니다.
 

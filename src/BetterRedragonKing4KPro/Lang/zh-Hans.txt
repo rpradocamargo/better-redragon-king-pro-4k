@@ -103,6 +103,7 @@ hint.saving = 正在保存到鼠标…
 hint.asleep = 鼠标正在休眠。移动鼠标即可唤醒
 hint.disconnected = 请连接数据线或 2.4 GHz 接收器
 hint.searching = 正在查找鼠标…
+hint.low = 电量低。请连接数据线充电
 msg.offline = 鼠标正在休眠或超出范围。请移动鼠标或按一下按键。
 msg.notconnected = 鼠标未连接。
 

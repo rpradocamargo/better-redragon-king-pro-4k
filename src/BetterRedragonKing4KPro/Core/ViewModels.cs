@@ -175,6 +175,8 @@ namespace BetterRedragonKing4KPro.Core
         public string BatteryText => BatteryPercent.HasValue ? BatteryPercent + "%" : "—";
         public double BatteryFraction => (BatteryPercent ?? 0) / 100.0;
         public bool Charging => IsOnline && _snap?.State?.Charging == true;
+        public bool BatteryIsLow => BatteryIsLive && !Charging && BatteryPercent <= _settings.LowBatteryThreshold;
+        public bool IsAsleep => Status == LinkStatus.Asleep;
         /// <summary>Under the battery level, only when it needs saying: charging, or how old the last reading is.</summary>
         public string BatteryNote => Charging ? Loc.T("battery.charging") : BatteryPercent.HasValue && !BatteryIsLive ? Loc.F("ov.updated", LastSeenText) : "";
         public string FirmwareTip
@@ -353,7 +355,7 @@ namespace BetterRedragonKing4KPro.Core
         public bool AutoUpdate { get => _settings.AutoUpdate; set { _settings.AutoUpdate = value; _settings.Save(); Raise(); } }
         public bool CanAutoUpdate => Updater.Supported;
         public bool LowBatteryAlert { get => _settings.LowBatteryAlert; set { _settings.LowBatteryAlert = value; _settings.Save(); Raise(); } }
-        public int LowBatteryThreshold { get => _settings.LowBatteryThreshold; set { _settings.LowBatteryThreshold = value; _settings.Save(); Raise(); } }
+        public int LowBatteryThreshold { get => _settings.LowBatteryThreshold; set { _settings.LowBatteryThreshold = value; _settings.Save(); Raise(); RaiseHeader(); } }
         public bool ChargedAlert { get => _settings.ChargedAlert; set { _settings.ChargedAlert = value; _settings.Save(); Raise(); } }
         public bool TrayShowsPercent { get => _settings.TrayShowsPercent; set { _settings.TrayShowsPercent = value; _settings.Save(); Raise(); TrayStyleChanged?.Invoke(); } }
         public int BackgroundInterval
@@ -463,7 +465,8 @@ namespace BetterRedragonKing4KPro.Core
             IsSaving ? Loc.T("hint.saving") :
             Status == LinkStatus.Asleep ? Loc.T("hint.asleep") :
             Status == LinkStatus.Disconnected ? Loc.T("hint.disconnected") :
-            Status == LinkStatus.Searching ? Loc.T("hint.searching") : null;
+            Status == LinkStatus.Searching ? Loc.T("hint.searching") :
+            BatteryIsLow ? Loc.T("hint.low") : null;
         public bool ShowHeaderHint => HeaderHint != null;
     }
 }

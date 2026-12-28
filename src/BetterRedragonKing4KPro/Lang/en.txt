@@ -105,6 +105,7 @@ hint.saving = Saving to the mouse…
 hint.asleep = Mouse is asleep. Move it to wake it
 hint.disconnected = Plug in the cable or the 2.4 GHz receiver
 hint.searching = Looking for your mouse…
+hint.low = Battery low. Plug in the cable to charge
 msg.offline = The mouse is asleep or out of range. Move it or click a button.
 msg.notconnected = The mouse is not connected.
 

@@ -103,6 +103,7 @@ hint.saving = Wird in der Maus gespeichert…
 hint.asleep = Die Maus schläft. Bewege sie, um sie zu wecken
 hint.disconnected = Kabel oder 2,4-GHz-Empfänger anschließen
 hint.searching = Suche nach deiner Maus…
+hint.low = Akku schwach. Zum Laden das Kabel anschließen
 msg.offline = Die Maus schläft oder ist außer Reichweite. Bewege sie oder klicke eine Taste.
 msg.notconnected = Die Maus ist nicht verbunden.
 

@@ -103,6 +103,7 @@ hint.saving = Enregistrement dans la souris…
 hint.asleep = La souris est en veille. Bougez-la pour la réveiller
 hint.disconnected = Branchez le câble ou le récepteur 2,4 GHz
 hint.searching = Recherche de votre souris…
+hint.low = Batterie faible. Branchez le câble pour la recharger
 msg.offline = La souris est en veille ou hors de portée. Bougez-la ou cliquez sur un bouton.
 msg.notconnected = La souris n’est pas connectée.
 

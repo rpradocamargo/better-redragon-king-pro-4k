@@ -90,7 +90,7 @@
                 <Button Command="{Binding ToggleThemeCommand}" ToolTip="{v:T top.theme.tip}" AutomationProperties.Name="{v:T top.theme.tip}" Cursor="Hand" Margin="8,0,0,0" VerticalAlignment="Center" Focusable="False">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="bg" Background="Transparent" CornerRadius="6" Padding="8,4">
+                            <Border x:Name="bg" Background="Transparent" CornerRadius="8" Padding="8,4">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock x:Name="moon" Text="&#xE708;" Style="{StaticResource Icon}" FontSize="13" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
                                     <Border Width="38" Height="20" CornerRadius="10" Margin="8,0" Background="{DynamicResource Track}" BorderBrush="{DynamicResource ControlStroke}" BorderThickness="1">
@@ -136,7 +136,7 @@
                           Height="{Binding ViewportHeight, ElementName=PageScroller}" MinHeight="412" MaxHeight="580">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="232"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <Border Style="{StaticResource CardBorder}" Padding="16,33">
-                            <Image Source="/Assets/mouse.png" MaxWidth="250" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <Image Source="/Assets/mouse.png" MaxWidth="250" Style="{StaticResource MousePhoto}"/>
                         </Border>
                         <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="0,0,0,4">
                             <Grid>
@@ -203,7 +203,7 @@
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="ListBoxItem">
-                                                        <Border x:Name="b" Margin="3,0" CornerRadius="6" Background="{DynamicResource ControlFill}" BorderBrush="Transparent" BorderThickness="2" Padding="9,6" Height="56">
+                                                        <Border x:Name="b" Margin="3,0" CornerRadius="10" Background="{DynamicResource ControlFill}" BorderBrush="Transparent" BorderThickness="2" Padding="9,6" Height="56">
                                                             <Grid>
                                                                 <StackPanel VerticalAlignment="Center">
                                                                     <TextBlock Foreground="{DynamicResource Muted}" FontSize="12" Text="{Binding Number}"/>
@@ -290,7 +290,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Border Style="{StaticResource CardBorder}">
-                            <Image Source="/Assets/mouse.png" Height="264" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <Image Source="/Assets/mouse.png" Height="264" Style="{StaticResource MousePhoto}"/>
                         </Border>
                         <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="0,4">
                             <ItemsControl ItemsSource="{Binding Buttons}">
@@ -396,7 +396,7 @@
 
         <!-- toast -->
         <Border x:Name="Toast" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="212,0,0,20" Opacity="0" IsHitTestVisible="False"
-                Background="{DynamicResource Popup}" BorderBrush="{DynamicResource PopupStroke}" BorderThickness="1" CornerRadius="8" Padding="14,9">
+                Background="{DynamicResource Popup}" BorderBrush="{DynamicResource PopupStroke}" BorderThickness="1" CornerRadius="12" Padding="14,9">
             <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.3" Color="Black"/></Border.Effect>
             <Border.RenderTransform><TranslateTransform x:Name="ToastShift" Y="0"/></Border.RenderTransform>
             <StackPanel Orientation="Horizontal">

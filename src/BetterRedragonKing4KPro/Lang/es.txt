@@ -103,6 +103,7 @@ hint.saving = Guardando en el ratón…
 hint.asleep = El ratón está dormido. Muévelo para despertarlo
 hint.disconnected = Conecta el cable o el receptor de 2,4 GHz
 hint.searching = Buscando tu ratón…
+hint.low = Batería baja. Conecta el cable para cargarla
 msg.offline = El ratón está dormido o fuera de alcance. Muévelo o pulsa un botón.
 msg.notconnected = El ratón no está conectado.
 
