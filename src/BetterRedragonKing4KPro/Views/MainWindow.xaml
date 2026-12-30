@@ -27,7 +27,7 @@
                 <Image Source="/Assets/logo.png" Width="24" Height="24" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="Better Redragon" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="14"/>
-                    <TextBlock Text="King Pro 4K" Foreground="{DynamicResource Muted}" FontSize="12"/>
+                    <TextBlock Foreground="{DynamicResource Muted}" FontSize="12"><Run Text="King Pro 4K"/><Run Text="{Binding Version, Mode=OneWay, StringFormat=' {0}'}"/></TextBlock>
                 </StackPanel>
             </StackPanel>
 
@@ -380,7 +380,7 @@
                             <StackPanel>
                                 <HeaderedContentControl Style="{StaticResource SettingRow}" Tag="{v:T set.about}">
                                     <HeaderedContentControl.Header>
-                                        <TextBlock><Run Text="Better Redragon King Pro 4K "/><Run Text="{Binding Version, Mode=OneWay}" Foreground="{DynamicResource Muted}"/></TextBlock>
+                                        <TextBlock Text="Better Redragon King Pro 4K"/>
                                     </HeaderedContentControl.Header>
                                     <Button Style="{StaticResource IconButton}" Margin="0,0,-7,0" ToolTip="GitHub" AutomationProperties.Name="GitHub"
                                             Command="{Binding OpenUrlCommand}" CommandParameter="https://github.com/rpradocamargo/better-redragon-king-pro-4k">
